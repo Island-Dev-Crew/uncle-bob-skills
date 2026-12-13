@@ -57,7 +57,7 @@ All four defusals are `advisory`. No tool picks between them, and no tool can te
 Counting handlers is what gives the gate its teeth: **wrapping a case in one more `try` cannot lower the score**, since the wrapper is a new counted path. Counting asserts closes the cheapest rename beside it. Swapping `raise` for `assert` leaves the count exactly where it was (probed below). The verdict is the delta.
 
 ```bash
-python3 scripts/error-paths.py BEFORE.py AFTER.py
+python3 scripts/error-paths.py scripts/fixtures/before.py scripts/fixtures/after-defined-out.py   # exit 0
 ```
 
 In the gate, exit codes carry distinct meanings and never share one: `0` the after version exposes strictly fewer error paths; `1` a real negative verdict (same, more, or a baseline with nothing to remove); `2` misuse, meaning bad arguments, an unreadable or undecodable file, unparseable source, a `BEFORE` declaring no top-level `def`/`class`, or an `AFTER` missing any top-level `def`/`class` `BEFORE` declared.

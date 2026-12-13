@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Comment as Spec"
-  short_description: "Interface comments treated as the machine-readable spec an agent acts from"
+  short_description: "Treat interface comments as the machine-readable specification an agent acts from."
+  default_prompt: "Use $comment-as-spec. Review these API comments for missing obligations and implementation details callers should never need to know."

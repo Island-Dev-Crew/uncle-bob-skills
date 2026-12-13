@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Coupling Budget"
-  short_description: "Every cross-module edge a change adds is spend against a declared budget - each added edge names its reason or the gate goes red"
+  short_description: "Charge every new cross-module edge against a declared budget and reason."
+  default_prompt: "Use $coupling-budget. Compare dependencies before and after this change. List the new edges, missing reasons and any budget overrun separately."

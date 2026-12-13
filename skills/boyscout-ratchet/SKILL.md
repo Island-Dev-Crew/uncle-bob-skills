@@ -54,7 +54,7 @@ The budget is itself a ratchet, by construction. Touched files may not get worse
 [`scripts/ratchet.py`](scripts/ratchet.py) compares two records and gates on its exit code. It computes no metric of its own; it consumes numbers produced upstream:
 
 ```bash
-python3 scripts/ratchet.py --baseline baseline.tsv --current touched.tsv --ceiling 6 --budget 5
+python3 scripts/ratchet.py --baseline scripts/fixtures/baseline.tsv --current scripts/fixtures/clean-improved.tsv --ceiling 6 --budget 5   # exit 0
 ```
 
 Exit codes carry distinct meanings, so a broken pipeline can never read as a pass: **0** green, **1** a real verdict (regression, new file over ceiling, or budget bust), **2** usage/IO/malformed input. Those three are the only codes a gate run produces. `--help` runs no gate, and it is the one invocation that exits 0 without judging anything.
@@ -77,7 +77,7 @@ The flags carry the record fields' `nan` hazard too. argparse parses them with `
 
 ```bash
 python3 scripts/ratchet.py --baseline scripts/fixtures/baseline.tsv \
-  --current scripts/fixtures/dirty-new-over-ceiling.tsv --ceiling nan --budget 5
+  --current scripts/fixtures/dirty-new-over-ceiling.tsv --ceiling nan --budget 5   # exit 2
 # input error: --ceiling must be a finite positive number, got nan   → exit 2
 ```
 

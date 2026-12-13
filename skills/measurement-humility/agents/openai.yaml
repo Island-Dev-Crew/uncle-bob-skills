@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Measurement Humility"
-  short_description: "Standing review obligation for enforced metrics - each names the behaviour it might corrupt and carries a review date that can go red"
+  short_description: "Give every enforced metric a named failure mode and review date."
+  default_prompt: "Use $measurement-humility. Review our metrics register. How could each target distort behavior, and which reviews are due?"

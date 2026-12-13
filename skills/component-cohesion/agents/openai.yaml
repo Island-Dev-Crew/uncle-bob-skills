@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Component Cohesion"
-  short_description: "The REP/CCP/CRP tension triangle plus the constraint that a component must fit one agent's context"
+  short_description: "Group code by reuse, release and reasons to change within a single context window."
+  default_prompt: "Use $component-cohesion. Assess this component against reuse, change and release boundaries. Explain the tradeoff and whether it fits one agent context."

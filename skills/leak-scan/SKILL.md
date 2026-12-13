@@ -34,7 +34,7 @@ Only the first shape has a mechanical check in this island today. The other thre
 `leak-scan.py` walks the changed set, extracts string and numeric literals, and reports every literal appearing in **two or more distinct files**. The gate is not "no repeated constants". It is **no un-adjudicated repeated constant**: each one is either given a single owner or written into a waiver ledger with a reason.
 
 ```bash
-python3 scripts/leak-scan.py --waivers leak-waivers.tsv src/
+python3 scripts/leak-scan.py --waivers scripts/fixtures/clean/leak-waivers.tsv scripts/fixtures/clean   # exit 0
 ```
 
 | Exit | Meaning |
@@ -89,27 +89,21 @@ Judgment calls stay judgment calls, out loud. Coincidental collisions (two unrel
 **Red/green proof.** The scanner earns its `enforced` line by having been watched failing, the [`known-dirty-fixture`](../known-dirty-fixture/SKILL.md) ritual. Recompute from this island's directory:
 
 ```bash
-python3 scripts/leak-scan.py scripts/fixtures/dirty
-# exit 1 — LEAK "X-Idc-Signature" (client:5, server:5); LEAK 300 (client:14, server:8)
+python3 scripts/leak-scan.py scripts/fixtures/dirty   # exit 1 — LEAK "X-Idc-Signature" (client:5, server:5); LEAK 300 (client:14, server:8)
 
-python3 scripts/leak-scan.py scripts/fixtures/dirty-respelled
-# exit 1 — same two facts, one side `X-Idc-Signature`/0x12c in .ts, the other 'X-Idc-Signature'/300.0 in .py
+python3 scripts/leak-scan.py scripts/fixtures/dirty-respelled   # exit 1 — same two facts, one side `X-Idc-Signature`/0x12c in .ts, the other 'X-Idc-Signature'/300.0 in .py
 
-python3 scripts/leak-scan.py scripts/fixtures/commented
-# exit 0 — 0 cross-file literals
+python3 scripts/leak-scan.py scripts/fixtures/commented   # exit 0 — 0 cross-file literals
 
-python3 scripts/leak-scan.py --waivers scripts/fixtures/clean/leak-waivers.tsv scripts/fixtures/clean
-# exit 0 — 2 cross-file literals, 0 unwaived, 2 waivers applied, 0 stale
+python3 scripts/leak-scan.py --waivers scripts/fixtures/clean/leak-waivers.tsv scripts/fixtures/clean   # exit 0 — 2 cross-file literals, 0 unwaived, 2 waivers applied, 0 stale
 
-python3 scripts/leak-scan.py --waivers scripts/fixtures/clean/stale-waivers.tsv scripts/fixtures/clean
-# exit 3 — STALE "X-Idc-Signature" waived, but stated in only 1 scanned file
+python3 scripts/leak-scan.py --waivers scripts/fixtures/clean/stale-waivers.tsv scripts/fixtures/clean   # exit 3 — STALE "X-Idc-Signature" waived, but stated in only 1 scanned file
 ```
 
 Every fault path in that table is a captured run too, and none of them may borrow a verdict's code. Most were watched taking one before the fix: the non-UTF-8 ledger, the closed stdout and the duplicate ledger row all exited 1, the unreadable subdirectory exited 0, the subdirectory reached through a symlink exited 0, the link pointing out of the scanned root exited 1 having read and printed a file nobody named, and both argparse exits against a dead pipe exited 120. The rest, the CR and U+2028 rows, were already refusals, and are captured so a later change cannot quietly turn them into silent mis-keys:
 
 ```bash
-python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/non-utf8-waivers.tsv scripts/fixtures/clean
-# exit 2 — a non-UTF-8 byte in the ledger is an IO fault (it used to raise UnicodeDecodeError and exit 1)
+python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/non-utf8-waivers.tsv scripts/fixtures/clean   # exit 2 — a non-UTF-8 byte in the ledger is an IO fault (it used to raise UnicodeDecodeError and exit 1)
 python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/no-tab-waivers.tsv scripts/fixtures/clean            # exit 2
 python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/empty-reason-waivers.tsv scripts/fixtures/clean      # exit 2
 python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/duplicate-waivers.tsv scripts/fixtures/clean         # exit 2
@@ -117,8 +111,7 @@ python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/duplicate-waiv
 python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/cr-waivers.tsv scripts/fixtures/clean                # exit 2
 python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/line-separator-waivers.tsv scripts/fixtures/clean    # exit 2
 # a bare CR splits the row; a U+2028 inside the literal is refused by name — neither mis-keys in silence
-python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/ambiguous-hash-waivers.tsv scripts/fixtures/hash-fact
-# exit 2 — a '#' line holding a TAB is refused, not silently dropped as a comment
+python3 scripts/leak-scan.py --waivers scripts/fixtures/malformed/ambiguous-hash-waivers.tsv scripts/fixtures/hash-fact   # exit 2 — a '#' line holding a TAB is refused, not silently dropped as a comment
 python3 scripts/leak-scan.py scripts/fixtures/commented >&-     # exit 2 — fd 1 closed: it used to raise a double
                                                                 # AttributeError past the handler and exit 1
 bash scripts/unreadable-dir-probe.sh                            # exit 0 — readable subtree 1, chmod-000 subtree 2
@@ -129,10 +122,8 @@ bash scripts/interrupt-probe.sh                                 # exit 0 — a C
 
 # The interpreter's 120 — a std-stream flush failing at SHUTDOWN — is the one fault that
 # never reaches an in-run handler, because argparse exits before them. Both used to be 120:
-python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);print(subprocess.run(
-  [sys.executable,"scripts/leak-scan.py","--nope"],stderr=w,stdout=subprocess.DEVNULL).returncode)'   # 2
-python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);print(subprocess.run(
-  [sys.executable,"scripts/leak-scan.py","--help"],stdout=w,stderr=subprocess.DEVNULL).returncode)'   # 2
+python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/leak-scan.py","--nope"],stderr=w,stdout=subprocess.DEVNULL).returncode)'   # exit 2
+python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/leak-scan.py","--help"],stdout=w,stderr=subprocess.DEVNULL).returncode)'   # exit 2
 
 python3 scripts/leak-scan.py scripts/fixtures/hash-fact                                                          # exit 1
 python3 scripts/leak-scan.py --waivers scripts/fixtures/hash-fact/hash-waivers.tsv scripts/fixtures/hash-fact     # exit 0
@@ -141,8 +132,7 @@ python3 scripts/leak-scan.py --waivers scripts/fixtures/hash-fact/hash-waivers.t
 python3 scripts/leak-scan.py scripts/fixtures/php-attribute    # exit 1 — #[Route("/api/payments/webhook")] is data, not a comment
 python3 scripts/leak-scan.py scripts/fixtures/ruby-commented   # exit 0 — the =begin/=end twin of `commented`
 python3 scripts/leak-scan.py scripts/fixtures/unicode-nfd      # exit 1 — one queue name, NFC in the producer and NFD in the consumer
-python3 scripts/leak-scan.py --waivers scripts/fixtures/dirty/bom-waivers.tsv scripts/fixtures/dirty
-# exit 0 — a BOM'd ledger still applies its two waivers (unstripped, the BOM mis-keyed row 1 and exit was 1)
+python3 scripts/leak-scan.py --waivers scripts/fixtures/dirty/bom-waivers.tsv scripts/fixtures/dirty   # exit 0 — a BOM'd ledger still applies its two waivers (unstripped, the BOM mis-keyed row 1 and exit was 1)
 
 python3 scripts/leak-scan.py scripts/fixtures/latin1-source     # exit 0 — LIMIT, not a pass: one file of this pair is
 # latin-1, so its "café" arrives as "caf<0xFFFD>" and stops matching the UTF-8 twin. Shipped as a run so the hole is
@@ -154,8 +144,7 @@ python3 scripts/leak-scan.py scripts/fixtures/bignum/shared    # exit 1 — a sh
 bash scripts/aliased-file-probe.sh                             # exit 0 — hard link, symlink, ./, //, case and NFC/NFD are one file
 
 python3 scripts/leak-scan.py --no-stale --waivers scripts/fixtures/clean/leak-waivers.tsv \
-  scripts/fixtures/clean/payment_client.py scripts/fixtures/clean/webhook_contract.py
-# exit 0 — the changed pair asks only 'does this diff leak'; ledger honesty is the wide run above
+  scripts/fixtures/clean/payment_client.py scripts/fixtures/clean/webhook_contract.py   # exit 0 — the changed pair asks only 'does this diff leak'; ledger honesty is the wide run above
 ```
 
 Thirty-one runs: twenty-four over twelve fixture trees, five over the trees the probes build, two driving the script from a parent process with a dead pipe. Each proves one thing the others cannot. `dirty` is the plain restatement. **`dirty-respelled` states the same two facts with no character in common**, backtick and hex on one side, single quotes and a float on the other, so it goes red only if the key is the fact rather than the source token; a scanner keying on raw tokens passes it green. `commented` is two modules that each import their fact from the single owner and merely *name* both in an identical docstring and an identical comment. It stays green, so repair 1 above actually clears the gate and prose is not a site. `ruby-commented` is the same shape in `=begin`/`=end`, which used to go red and force an operator to choose between deleting documentation and writing a false waiver. `php-attribute` and `unicode-nfd` are two false GREENS a round-3 pass found: an attribute line eaten by the `#` rule, and one queue name spelled in two Unicode normal forms. Each is now red. The third, and the plainest, needed no exotic input at all: a service whose shared package is reached through a **symlinked subdirectory**, which `os.walk` skips whole and unannounced, so the gate returned 0 on a tree it had read only half of. `symlinked-dir-probe.sh` is that run. The `clean` tree is the dirty tree repaired. Both facts moved into `webhook_contract.py` and are imported, which is why they vanish instead of being waived, and its two surviving waivers (`"Content-Type"`, `"application/json"`) carry external owners, so it proves the gate discriminates rather than rejecting every shared string. The `stale-waivers.tsv` run proves the ledger cannot be pre-stuffed. The fault block below it is the other half of that discipline: a gate whose crashes exit 1 has been *watched* reporting leakage it never found, so each of those exit-2 runs is a hole closed rather than a sentence. `latin1-source` is the one run in the block that is **not** a pass. It is a limit, shipped so the non-UTF-8-source hole named above is a captured exit rather than a sentence. Eight runs are captured by probe, redirect or a driving parent, because a permission bit, a symlink, a closed fd, a dead pipe and a signal are not things a repo can store. `unreadable-dir-probe.sh` chmod-000s a subdirectory and asserts 2 (skipping out loud under root). `symlinked-dir-probe.sh` puts the counterpart module behind a symlinked subdirectory of the scanned root and asserts 1, then walks a link loop to prove the cycle guard terminates. `root-escape-probe.sh` is its opposite face: it points the link *out* of that root and asserts 2, because the counterpart the scan used to read and print `path:line` from was never a path the caller named, then re-runs it under `--allow-root` and asserts 1 so the refusal is containment rather than blindness (both skip out loud where symlinks cannot be made). `interrupt-probe.sh` blocks the report in an unread pipe and sends SIGINT (skipping out loud where SIGINT is ignored). The `>&-` run closes fd 1 before the process starts, and the two `subprocess` lines hand the child a pipe whose reader is already gone so the shutdown flush fails. Deleting any fixture returns the gate to `unverified`.

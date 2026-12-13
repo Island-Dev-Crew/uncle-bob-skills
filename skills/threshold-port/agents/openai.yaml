@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Threshold Port"
-  short_description: "Port a human practice to agents - keep the value, drop the ritual, retune the numeric gate by controlled experiment, never by agent vote"
+  short_description: "Keep the value of a human practice, drop its ritual, and retune the numeric gate by experiment."
+  default_prompt: "Use $threshold-port. Design a one-variable experiment to retune this quality threshold for agent work. Name the baseline and rollback condition."

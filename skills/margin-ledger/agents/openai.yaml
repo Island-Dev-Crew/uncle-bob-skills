@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Margin Ledger"
-  short_description: "Per-story margin accounting for a gate stack — defend 2-4x over the human baseline, report any gate that pushes below 1x for a human to cut"
+  short_description: "Track whether a gate stack preserves the agent's speed advantage over a human baseline."
+  default_prompt: "Use $margin-ledger. Compare time per story against our human baseline. Which checks consume the largest share of the time saved?"

@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Known-Dirty Fixture"
-  short_description: "A gate earns trust by failing red on a known-bad fixture, then passing green on a known-good one"
+  short_description: "Make a checker earn trust by failing on known-bad input and passing known-good input."
+  default_prompt: "Use $known-dirty-fixture. Check whether this validator catches a known violation and accepts a valid case. Show both exit codes and flag execution errors."

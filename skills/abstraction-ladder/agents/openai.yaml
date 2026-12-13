@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Abstraction Ladder"
-  short_description: "The ladder doctrine - a rung reprices labor and never retires the job, plus the rung-below weekend and the discipline test before any practice is cut"
+  short_description: "Test which fundamentals survive when the next abstraction rung reprices labor."
+  default_prompt: "Use $abstraction-ladder. Identify the layer beneath this tool that I need to understand. Design a small exercise to test that understanding."

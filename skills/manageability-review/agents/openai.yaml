@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Manageability Review"
-  short_description: "The human-judgment acceptance criterion for agent-written code - a reviewer who cannot restate the change's control flow in a fixed number of sentences from one reading bounces it, and the failure is a finding about the code"
+  short_description: "Decide whether a reviewer can explain the change after one reading."
+  default_prompt: "Use $manageability-review. Restate the control flow after one reading. Mark the first point where a reviewer has to reconstruct hidden state."

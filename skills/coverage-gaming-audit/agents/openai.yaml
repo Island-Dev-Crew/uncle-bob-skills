@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Coverage Gaming Audit"
-  short_description: "Detect tests that execute code without asserting on it, and route the findings to mutation"
+  short_description: "Find tests that execute code without asserting on it, then route them to mutation."
+  default_prompt: "Use $coverage-gaming-audit. Audit this Python suite for tests that run code without checking the outcome. Name the first mutation that could expose each gap."

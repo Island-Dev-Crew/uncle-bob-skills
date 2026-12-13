@@ -58,7 +58,7 @@ Extracting `current` is your stack's job (`go list -deps`, `jdeps`, dependency-c
 ## Running it
 
 ```bash
-python3 scripts/coupling-budget.py change.json --budget 2 --min-reason 20
+python3 scripts/coupling-budget.py scripts/fixtures/clean-change.json --budget 2 --min-reason 20   # exit 0
 ```
 
 Exit **0** within budget with every added edge justified at or above the reason floor, **1** violations, **2** usage error, unreadable or non-UTF-8 file, malformed spec, or internal failure. (`-h/--help` prints usage and exits 0 without judging.) The three exit codes stay distinct on purpose: 0 and 1 are the verdicts, 2 is the refusal to reach one, and a broken spec must never read as consent. It runs as the tool at the end of C4's loop — *"you must you must [sic] change the code until this tool says that it's okay."*

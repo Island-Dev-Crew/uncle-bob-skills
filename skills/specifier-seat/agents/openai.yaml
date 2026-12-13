@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Specifier Seat"
-  short_description: "Transform one settled intent doc into a Gherkin acceptance spec plus a human-viewpoint QA procedure for the coder and qa-script seats"
+  short_description: "Turn settled intent into a Gherkin acceptance spec and human-viewpoint QA procedure."
+  default_prompt: "Use $specifier-seat. Turn this settled requirement into a Gherkin feature and a QA walkthrough. Flag open decisions before drafting either."

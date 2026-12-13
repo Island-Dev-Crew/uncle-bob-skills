@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Conceptual Integrity Owner"
-  short_description: "One named human owns the system's design - no merged design change without their recorded sign-off, and agent count never substitutes"
+  short_description: "Keep one named human accountable for the system's design."
+  default_prompt: "Use $conceptual-integrity-owner. Draft a decision record for this design change. Identify the human owner, alternatives and sign-off still needed."

@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Priority Zone"
-  short_description: "Hard head-of-context budget and placement lint for the standing prompt - size gate plus a keep-hard-directives-in-the-head check"
+  short_description: "Protect the head of context with a size budget and placement lint."
+  default_prompt: "Use $priority-zone. Check the size and placement of instructions in this prompt. Show which essential rules a reader encounters too late."

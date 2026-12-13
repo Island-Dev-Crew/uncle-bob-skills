@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Dependency Fence"
-  short_description: "A declared module-dependency direction spec plus a checker whose direction verdict is mechanical and fails closed - three sanctioned repairs when red; it installs no hook, so running it on every change stays advisory"
+  short_description: "Check imports against allowed layer directions and identify the edges that cross a boundary."
+  default_prompt: "Use $dependency-fence. Check these imports against our layer rules. Show each illegal edge and suggest the smallest way to reverse or remove it."

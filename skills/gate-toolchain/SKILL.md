@@ -64,7 +64,7 @@ typescript	mutation	stryker	--incremental	./node_modules/.bin/stryker run --incr
 [`scripts/toolchain-check.py`](scripts/toolchain-check.py) reads that manifest and enforces exactly four claims per row. The tool is the mapped implementation for that language and gate. The command names that tool. The run is really diff-scoped: the declared flag is flag-shaped, present in the command, not negated, and no whole-repo flag sits in either column. And the command reaches its binary locally: **a fetch-and-run launcher is rejected**, because a row that says `npx stryker` resolves an unpinned package off a registry and executes whatever answers, which is a supply-chain decision wearing a gate's clothes. The launcher is matched on its basename, so path-qualifying it (`/usr/bin/npx`) is the same refusal as the bare name, and a long spelling (`bun x`, `uv tool run`) is refused with the alias it expands. Declare the path your lockfile pins (`./node_modules/.bin/stryker`, `mvn`, `cargo`), or pin the launcher with `--no-install`/`--offline`.
 
 ```bash
-python3 scripts/toolchain-check.py [manifest.tsv]   # stdin when no file
+python3 scripts/toolchain-check.py scripts/fixtures/clean-diff-scoped.tsv   # exit 0 — omit the path for stdin
 # exit 0 every row mapped and diff-scoped (--help also prints usage and exits 0)
 # exit 1 verdict, a row breaches
 # exit 2 usage / IO / closed or unflushable stdout / closed stdin / undecodable /

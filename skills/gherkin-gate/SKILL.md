@@ -69,7 +69,7 @@ Scenario names and story ids then meet through one documented join key, applied 
 Ambiguous ask: run the gate, report, then ask which. A report costs one re-run; an unwanted repair costs the human a file to reconstruct. The gate itself is already well-behaved here - it refuses a prefixed head or a stale hash rather than normalising either - so every edit that follows a refusal is the reading agent's choice, and on a check-only ask it is not the agent's to make.
 
 ```bash
-python3 scripts/gherkin-gate.py STORY-ID FEATURE-FILE LEDGER-TSV
+python3 scripts/gherkin-gate.py STORY-42 scripts/fixtures/checkout.feature scripts/fixtures/clean-red-then-green.tsv   # exit 0
 ```
 
 Three exit codes, three distinct meanings, never shared, so an unreadable path can never be mistaken for a verdict. No fourth status leaves the script's own paths. The thing that kept trying to add one is **120**: CPython re-flushes *both* std streams at interpreter shutdown and replaces the process status with 120 if either raises. A dead stdout pipe reached it first (`gate … | head -1`). Covering fd 1 alone then left a dead stderr pipe reaching it three more ways: a usage error, a `die()` diagnostic, and a verdict whose own broken-pipe report could not be written. So the script now flushes each stream itself while a status can still be chosen, and points the failing fd at the null device; all five forms are captured as runs below. (A fault *before* `main` is reached, such as a failed interpreter start, belongs to Python and not to the gate, and still exits 1.)

@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Interface Budget"
-  short_description: "Prices a module in context tokens and gates a self-reported load ledger - every recorded implementation load carries a reason from a closed vocabulary"
+  short_description: "Measure the context cost of reading implementation details beyond an interface."
+  default_prompt: "Use $interface-budget. Review the task log for implementation files read beyond the public API. Show the context cost and missing justifications."

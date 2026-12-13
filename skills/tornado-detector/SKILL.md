@@ -85,13 +85,10 @@ python3 scripts/tornado-scan.py --order oldest-first --climb nan --ceiling nan \
 python3 scripts/tornado-scan.py --order oldest-first 0<&-                                         # exit 2 — stdin closed (sys.stdin is None)
 printf 'a1\tnine\n' | python3 scripts/tornado-scan.py --order oldest-first                        # exit 2 — malformed
 python3 scripts/tornado-scan.py --order oldest-first scripts/fixtures/malformed-bom.tsv           # exit 2 — leading BOM, named not stripped
-bash -c 'python3 scripts/tornado-scan.py --order oldest-first \
-        scripts/fixtures/clean-rising-tolerated.tsv >&-'                                          # exit 2 — stdout closed; was exit 1, a false tornado on the GREEN fixture
+bash -c 'python3 scripts/tornado-scan.py --order oldest-first scripts/fixtures/clean-rising-tolerated.tsv >&-'                                          # exit 2 — stdout closed; was exit 1, a false tornado on the GREEN fixture
 bash -c 'python3 scripts/tornado-scan.py --help >&-'                                              # exit 2 — same rule, checked before argparse; was exit 1
-bash -c 'python3 scripts/tornado-scan.py --order oldest-first \
-        scripts/fixtures/clean-rising-tolerated.tsv | true; exit ${PIPESTATUS[0]}'                # exit 2 — output pipe read by nobody, verdict undelivered
-bash -c 'python3 scripts/tornado-scan.py --order oldest-first \
-        scripts/fixtures/dirty-climbing-trend.tsv | head -1 >/dev/null; exit ${PIPESTATUS[0]}'    # exit 1 — reader hung up MID-stream; the verdict was already on the wire
+bash -c 'python3 scripts/tornado-scan.py --order oldest-first scripts/fixtures/clean-rising-tolerated.tsv | true; exit ${PIPESTATUS[0]}'                # exit 2 — output pipe read by nobody, verdict undelivered
+bash -c 'python3 scripts/tornado-scan.py --order oldest-first scripts/fixtures/dirty-climbing-trend.tsv | head -1 >/dev/null; exit ${PIPESTATUS[0]}'    # exit 1 — reader hung up MID-stream; the verdict was already on the wire
 ```
 
 Each dirty fixture isolates one failure. `dirty-climbing-trend` stays *under* the ceiling (recent 6.00), so only the climb rule can fail it; `dirty-flat-high` is *flat* (1.00x), so only the ceiling rule can. The clean fixture is a rising trend (3.00 → 4.00) that the gate must still pass, which is what proves it discriminates instead of rejecting every repo that breathes. `dirty-climbing-reversed` is that same tornado captured in git's native order: declared, it still alarms; undeclared, it exits 2 instead of reading the climb as a fall. `dirty-non-utf8` isolates the same way. It is `dirty-climbing-trend`'s exact 15 rows with a raw `0xff` byte in the last change id, so strip the byte and the history ALARMs at exit 1, while corrupted it exits 2. That is the discriminating fact behind *exit 1 meaning tornado and nothing else*: the decode error *preempts* an otherwise-alarming history rather than being read as one.

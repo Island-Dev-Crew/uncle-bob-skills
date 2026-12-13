@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Tornado Detector"
-  short_description: "Trend alarm on files-touched-per-change - change amplification caught while it is still blowing"
+  short_description: "Catch change amplification through the files-touched-per-change trend."
+  default_prompt: "Use $tornado-detector. Chart how many files each change touches over time. Which changes suggest rising coordination costs?"

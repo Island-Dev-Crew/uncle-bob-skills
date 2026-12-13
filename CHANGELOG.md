@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Made the documented proof suite runnable with `--strict`. Examples now use bundled inputs, distinguish transcript output from commands, and propagate child failures. The verifier itself is unchanged.
+
+- Added a starter prompt for every skill and a reproducible catalog with six outcome groups.
+- Added a first-use walkthrough, contribution guide and reporting guidance.
+- Known-Dirty Fixture now requires a violation on bad input (1) and a pass on good input (0). Missing inputs and checker errors return 2. Adapt checkers with different conventions before using this wrapper.
+- Reviewed the complexity and mutation defaults, separated the working register from historical cases, and corrected an example where a thrown exception had been called equivalent to a normal return.
+
 ## v2.2.0 — 2026-08-27
 
 **Evidence release on top of `v2.1.0`.** `v2.1.0` (`fac576a`) carries an independent exact-head ACCEPT receipt; this release adds evidence surface to that head and changes no gate's verdict logic. It has **no independent receipt of its own yet** — `v2.1.0`'s receipt binds `fac576a` and is void for this head by design — and its tag is unsigned. It is the candidate the next seat reviews, stated as such rather than dressed as accepted.

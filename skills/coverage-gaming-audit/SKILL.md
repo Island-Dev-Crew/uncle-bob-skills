@@ -37,9 +37,9 @@ The two modes end differently, so classify the ask before the scanner starts.
 [`scripts/assertless-scan.py`](scripts/assertless-scan.py) reads Python test files with `ast`. It never imports or executes them. Per test function it flags the three structural patterns:
 
 ```bash
-python3 scripts/assertless-scan.py tests/                       # dirs are filtered to test_*.py / *_test.py
-python3 scripts/assertless-scan.py tests/test_billing.py        # or explicit files
-python3 scripts/assertless-scan.py tests/ --assert-helper assert_invoice_matches
+python3 scripts/assertless-scan.py scripts/fixtures/    # exit 1 — directory with both suites
+python3 scripts/assertless-scan.py scripts/fixtures/test_asserting_suite.py   # exit 0
+python3 scripts/assertless-scan.py scripts/fixtures/ --assert-helper assert_invoice_matches   # exit 1
 ```
 
 | Exit | Meaning |
@@ -134,11 +134,8 @@ python3 scripts/assertless-scan.py --help                                       
 python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/assertless-scan.py","--help"],stdout=w,stderr=subprocess.DEVNULL).returncode)'  # exit 2 — not 120
 python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/assertless-scan.py","--nope"],stderr=w,stdout=subprocess.DEVNULL).returncode)'  # exit 2 — not 120
 
-D=$(mktemp -d)
-printf '\xef\xbb\xbfdef test_bom_gamed():\r\n    charge_card(1)\r\n' > "$D/Test_Bom.py"
-python3 scripts/assertless-scan.py "$D"                       # exit 1 — a BOM, CRLF and a capitalised filename are read, not skipped
-printf 'def test_unfoldable():\n    try:\n        assert charge(1) == 1\n    except Exception:\n        assert 10 ** 100000\n' > "$D/test_limit.py"
-python3 scripts/assertless-scan.py "$D/test_limit.py"         # exit 0 — DISCLOSED LIMIT: a tautology past the fold's size cap passes
+python3 -c 'import pathlib,subprocess,sys,tempfile;tmp=tempfile.TemporaryDirectory();p=pathlib.Path(tmp.name)/"Test_Bom.py";p.write_bytes(b"\xef\xbb\xbfdef test_bom_gamed():\r\n    charge_card(1)\r\n");code=subprocess.run([sys.executable,"scripts/assertless-scan.py",tmp.name]).returncode;tmp.cleanup();sys.exit(code)'   # exit 1 — detect BOM and CRLF in a capitalized filename
+python3 -c 'import pathlib,subprocess,sys,tempfile;tmp=tempfile.TemporaryDirectory();p=pathlib.Path(tmp.name)/"test_limit.py";p.write_bytes(b"def test_unfoldable():\n    try:\n        assert charge(1) == 1\n    except Exception:\n        assert 10 ** 100000\n");code=subprocess.run([sys.executable,"scripts/assertless-scan.py",str(p)]).returncode;tmp.cleanup();sys.exit(code)'   # exit 0 — known limit on folding the tautology
 
 # A subtree the walk cannot read: fail closed, because a dropped directory is a scan that never happened.
 python3 -c 'import os,shutil,subprocess,sys,tempfile;d=tempfile.mkdtemp();b=d+"/blocked";os.mkdir(b);open(d+"/test_seen.py","w").write("def test_seen():\n    assert charge(1) == 1\n");open(b+"/test_hidden.py","w").write("def test_hidden():\n    charge_card(1)\n");os.chmod(b,0);r=subprocess.run([sys.executable,"scripts/assertless-scan.py",d]).returncode;os.chmod(b,0o755);shutil.rmtree(d);sys.exit(r)'  # exit 2 — traversal error, not the clean verdict the readable half alone would earn

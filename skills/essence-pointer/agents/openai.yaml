@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Essence Pointer"
-  short_description: "A working exemplar is the spec - build a customized local equivalent and prove parity against the exemplar's own tests"
+  short_description: "Define an implementation by a working example and test it for behavioral parity."
+  default_prompt: "Use $essence-pointer. Use this working example to define observable behavior and a parity test plan for our own implementation."

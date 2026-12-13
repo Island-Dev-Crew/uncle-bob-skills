@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Seat Relay"
-  short_description: "Serial five-seat specialist relay - one fresh-context agent per seat, typed baton handoffs, inside spec-pipeline's implement stage"
+  short_description: "Plan five specialist handoffs for one story, each with a fresh context."
+  default_prompt: "Use $seat-relay. Plan the five handoffs for this story. Name what each person or agent needs to receive and what would send the story back."

@@ -5,29 +5,28 @@
   </picture>
 </h1>
 
-**A field manual for human-directed agent engineering.** Fifty portable skills for controlling agent work, proving outcomes, and protecting the architecture agents build.
+**Fifty skills for people who direct coding agents.** Pick a task, give the agent a boundary, and ask for evidence you can check. Each skill tells you what a tool can verify and what still needs your judgment.
 
-[Start by outcome](#start-by-outcome) · [Run a power-user loop](#power-user-loops) · [Browse all 50 skills](docs/catalog.md) · [Install](#install-the-pack) · [Verify](#verify-the-pack) · [Read the evidence](docs/README.md)
+[**Try one skill with Bash**](docs/getting-started.md) · [All 50 prompts](docs/catalog.md) · [Install](#install-the-pack) · [Verify](#verify-the-pack) · [Contribute](CONTRIBUTING.md)
 
 ## Start by outcome
 
-These are curated entry points, not popularity rankings. The repository does not have per-skill adoption telemetry.
+**Would your tests notice a broken change?** Start with [#15 Known-Dirty Fixture](docs/getting-started.md). Give two checkers the same bad file. One passes everything. The other catches the TODO left in a payment function. See which one earns your trust before you let it guard a build.
 
-| Control the work | Prove the result | Shape the architecture |
-|---|---|---|
-| Keep agents inside the lines you set. | Require evidence from checks that can fail. | See the system, constrain direction, and improve its partitions. |
-| **[#1 Seat Relay](skills/seat-relay/SKILL.md)**<br>Move one story through fresh-context specialist seats. | **[#15 Known-Dirty Fixture](skills/known-dirty-fixture/SKILL.md)**<br>Trust a checker only after watching it fail red. | **[#12 Arch Lens](skills/arch-lens/SKILL.md)**<br>Build a navigable picture of the repository. |
-| **[#8 Steering Audit](skills/steering-audit/SKILL.md)**<br>Move checkable prompt rules into deterministic gates. | **[#25 Gherkin Gate](skills/gherkin-gate/SKILL.md)**<br>Bind red-before-green evidence to acceptance scenarios. | **[#7 Dependency Fence](skills/dependency-fence/SKILL.md)**<br>Declare and check dependency direction. |
-| **[#18 Thrash Watch](skills/thrash-watch/SKILL.md)**<br>Recognize agent struggle and choose the next intervention. | **[#4 CRAP Gate](skills/crap-gate/SKILL.md)**<br>Cap coverage-weighted complexity per function. | **[#37 Parnas Partition](skills/parnas-partition/SKILL.md)**<br>Make every module name the decision it hides. |
+| What you see | First move |
+|---|---|
+| The agent keeps fixing one thing and breaking another. | [#18 Thrash Watch](skills/thrash-watch/SKILL.md) · Trace the loop and choose when to intervene. |
+| Everyone agreed on the feature, but “done” is still vague. | [#2 Specifier Seat](skills/specifier-seat/SKILL.md) · Turn a settled requirement into scenarios and a QA walkthrough. |
+| Coverage is high, but regressions slip through. | [#34 Coverage Gaming Audit](skills/coverage-gaming-audit/SKILL.md) · Find Python tests that execute code without checking the result. |
+| One small change touches six modules. | [#30 Tornado Detector](skills/tornado-detector/SKILL.md) · Check whether that pattern is getting worse. |
+| The team wants to run more agents. | [#40 Mythical Agent Month](skills/mythical-agent-month/SKILL.md) · Estimate when coordination costs outweigh parallel work. |
 
-| **50** skills | **36** tool-backed | **14** playbooks | **5 + 1** verification commands |
-|---:|---:|---:|---:|
-| One connected pack | Scripts where a machine can judge | Judgment where arithmetic would be theatre | Five content gates + one release-integrity check |
+These are editorial starting points based on the symptom you can observe. The pack collects no per-skill usage data.
 
-Designed and released by **Island Development Crew**: human-directed, agent-executed, and gate-verified. Human intent, boundaries, thresholds, risk acceptance, design ownership, and release authority remain human-owned.
+**[Browse the six outcomes](docs/catalog.md#choose-an-outcome)** · 36 tool-backed skills · 14 playbooks · [Combine skills](#power-user-loops)
 
 > [!NOTE]
-> **How release trust works:** local gates verify only the content claims named below; they do not create release authority. Production status lives on an [authenticated GitHub release](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for an exact commit, alongside its independent exact-head review receipt. The [changelog](CHANGELOG.md) preserves the corrective history.
+> Check the [release page](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the commit and its review evidence. The [changelog](CHANGELOG.md) explains earlier corrections. Local checks cover the specific claims below.
 
 ## Power-user loops
 
@@ -43,31 +42,19 @@ Each loop is a practical reading and operating order. Open the first skill when 
 
 ## Catalog preview
 
-| # | Skill | Use it to | Kind |
-|---:|---|---|---|
-| 1 | [Seat Relay](skills/seat-relay/SKILL.md) | Control one story through a fresh-context specialist relay. | Playbook |
-| 4 | [CRAP Gate](skills/crap-gate/SKILL.md) | Put a per-function ceiling on complexity weighted by coverage. | Tool-backed |
-| 8 | [Steering Audit](skills/steering-audit/SKILL.md) | Separate prompt-worthy guidance from rules a gate should own. | Tool-backed |
-| 12 | [Arch Lens](skills/arch-lens/SKILL.md) | Give humans and agents a shared, drill-down structural view. | Tool-backed |
-| 15 | [Known-Dirty Fixture](skills/known-dirty-fixture/SKILL.md) | Prove a checker can reject a known violation before trusting it. | Tool-backed |
-| 18 | [Thrash Watch](skills/thrash-watch/SKILL.md) | Recognize circling, contamination, and give-up signatures early. | Playbook |
-| 39 | [Conceptual Integrity Owner](skills/conceptual-integrity-owner/SKILL.md) | Keep one named human accountable for the system's design. | Playbook |
-| 46 | [Plan Decay Detector](skills/plan-decay-detector/SKILL.md) | Detect when the plan's assumptions no longer match the tree. | Tool-backed |
+**[Explore all 50 skills and their starter prompts →](docs/catalog.md)**
 
-**[Browse the complete 50-skill catalog by outcome →](docs/catalog.md)**
+- [Start and ship](docs/catalog.md#start-and-ship) · [Quality gates](docs/catalog.md#quality-gates)
+- [Architecture and modularity](docs/catalog.md#architecture-and-modularity) · [Context and agent reliability](docs/catalog.md#context-and-agent-reliability)
+- [Economics and strategy](docs/catalog.md#economics-and-strategy) · [Learning and transfer](docs/catalog.md#learning-and-transfer)
 
 ## Legend
 
-| Label | What it means |
-|---|---|
-| **Tool-backed** | The skill ships one or more first-party scripts. That does not mean it is automatically wired into your CI or agent harness. |
-| **Playbook** | The skill provides an operating discipline or human decision process that should not be disguised as arithmetic. |
-| **Enforced** | A specific claim has a named executable check and documented verdicts. Each skill states its own enforced surface. |
-| **Advisory** | The rule still depends on judgment, external wiring, or evidence the repository cannot honestly mechanize. |
+**Tool-backed** skills ship a script you can run. **Playbooks** guide a decision. Every skill separates **enforced** checks from **advisory** steps that rely on judgment or additional wiring. You decide which checks to connect to CI.
 
 ## The operating loop
 
-The pack separates work a machine can verify from decisions only a person can own:
+Each loop returns the decision to a person.
 
 1. A human defines intent and boundaries.
 2. An agent performs bounded work.
@@ -110,7 +97,7 @@ The repository's [`.gitattributes`](.gitattributes) pins tracked bytes with `* -
 
 ## Verify the pack
 
-Run the checks from a trusted checkout with UTF-8 stdout (`PYTHONIOENCODING=utf-8` is sufficient when your terminal or CI collector is not UTF-8):
+Start from a trusted checkout. Both proof runners execute commands in the skill documents. The last two checks read the committed Git tree, so local edits need a separate review.
 
 ```bash
 python3 -m venv .venv
@@ -119,43 +106,27 @@ python3 -m pip install -r requirements.txt
 
 PYTHONIOENCODING=utf-8 python3 scripts/validate-island.py skills/*/
 PYTHONIOENCODING=utf-8 python3 scripts/lane-check.py
-PYTHONIOENCODING=utf-8 python3 scripts/verify-proofs.py
+PYTHONIOENCODING=utf-8 python3 scripts/verify-proofs.py --strict
 PYTHONIOENCODING=utf-8 python3 scripts/closed-stream-check.py
 PYTHONIOENCODING=utf-8 python3 scripts/link-check.py
 PYTHONIOENCODING=utf-8 python3 scripts/verify-release.py
 ```
 
-What those commands establish:
+Each command answers a different question.
 
 | Check | Claim it tests |
 |---|---|
 | `validate-island.py` | Every island satisfies the pack's structural contract. |
 | `lane-check.py` | Recognized static source forms in shipped scripts satisfy their declared lanes; the checker's documented literal-grammar and indirection limits still apply. |
-| `verify-proofs.py` | Eligible, sequenced proof commands reproduce their documented exit codes; other candidates are reported as PENDING, TEMPLATE, SKIPPED, REFUSED, or UNSEQUENCED. |
+| `verify-proofs.py --strict` | Compare replayable commands with their documented exit codes. Strict mode also fails on a pending command. Check the separate totals for templates, skips, refusals and incomplete setup. |
 | `closed-stream-check.py` | Eligible proof commands retain their documented verdict, or fail closed with the pack-wide I/O seal, when output streams disappear; commands that close a stream themselves are counted but not re-probed. |
 | `link-check.py` | Relative file and directory targets discovered in rendered Markdown and raw HTML resolve in the checked commit; URL fragments are not validated. |
 | `verify-release.py` | The committed file manifest matches `RELEASE-DIGEST.txt`; authorship and commit identity still require an external signed tag or release witness. |
 
 > [!IMPORTANT]
-> `verify-proofs.py` executes proof commands contained in this repository. Run it only on a checkout you trust. The five content checks establish only the claims in the table; release verification establishes content consistency, not authorship. No green command grants release acceptance, merge authority, or a human design decision.
+> Review the checkout before executing either proof runner. Both run commands extracted from the skill documents. Read the [security guidance](SECURITY.md) before testing changes from someone else.
 
-Maintainers also run the certifiers' own watched-red suites before a release:
-
-```bash
-PYTHONIOENCODING=utf-8 python3 scripts/self-test-validate-island.py
-PYTHONIOENCODING=utf-8 python3 scripts/fixtures/lane-breaches/check-regressions.py
-PYTHONIOENCODING=utf-8 python3 scripts/fixtures/proof-grammar-island/check-parser-regressions.py
-PYTHONIOENCODING=utf-8 python3 scripts/fixtures/proof-grammar-island/check-host-independent.py
-PYTHONIOENCODING=utf-8 python3 scripts/fixtures/verdict-flip-island/check-nested-substitution.py
-PYTHONIOENCODING=utf-8 python3 scripts/self-test-link-check.py
-PYTHONIOENCODING=utf-8 python3 scripts/self-test-verify-release.py
-PYTHONIOENCODING=utf-8 python3 skills/mutant-hunt/scripts/fixtures/check-readonly.py
-PYTHONIOENCODING=utf-8 python3 skills/steering-audit/scripts/self-test-readonly-probe.py
-```
-
-Those suites test the checkers themselves. They are deliberately separate from the five content gates, which must not quietly certify their own implementation.
-
-Each tool reports its own current totals. The README deliberately avoids copying fast-drifting probe counts into marketing copy.
+The [contributor guide](CONTRIBUTING.md) covers the catalog check, the checkers’ own regression suites and the release digest. See the [metric review](docs/metric-review.md) for an example of a passing complexity score on a function with zero coverage.
 
 ## How this was forged
 

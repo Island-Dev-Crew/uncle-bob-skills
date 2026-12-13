@@ -43,9 +43,9 @@ The relay math is the worked example (C5). One ungated agent one-shots a story i
 
 ```bash
 $ printf 'checkout-flow\t60\t240\nlogin-audit\t300\t240\n' | python3 scripts/margin-ledger.py
-IN-BAND    4.00x  gated=60m  human=240m  checkout-flow
-LOST       0.80x  gated=300m  human=240m  login-audit
-aggregate 1.33x THIN over 2 stories, floor 1
+| IN-BAND    4.00x  gated=60m  human=240m  checkout-flow
+| LOST       0.80x  gated=300m  human=240m  login-audit
+| aggregate 1.33x THIN over 2 stories, floor 1
 $ echo $?   # → 1
 ```
 

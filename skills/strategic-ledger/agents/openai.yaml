@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Strategic Ledger"
-  short_description: "Tactical/strategic split accounting per cycle — hold the evidenced strategic share in band, every strategic claim carrying a before/after structural metric"
+  short_description: "Track time spent shipping behavior and improving the structure of the code."
+  default_prompt: "Use $strategic-ledger. Audit our split between feature delivery and structural improvements. Show which refactoring claims lack before-and-after measures."

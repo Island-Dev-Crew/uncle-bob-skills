@@ -7,8 +7,8 @@
 
 M-src/pricing.ts-41-2  src/pricing.ts:41
   mutation:   `<` flipped to `<=` on the loop bound
-  argument:   the loop body indexes items[i] with items.length as the bound, so the
-              mutant's extra iteration throws before any observable output differs;
+  argument:   the index starts at zero and advances by two. The validated bound
+              is odd and between 1 and 99, so the index can never equal it.
               https://example.invalid/pricing-spec#L41 fixes the bound and
               https://example.invalid/adr/0007 records why it cannot move, and the
               note: filed against both says the same in one line.

@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Egoless Fleet"
-  short_description: "Review posture for agent-written work - a review assumes defects exist and hunts them, and its record must be a found-or-falsified list rather than a bare approval"
+  short_description: "Replace bare approval with a review record of defects found or hypotheses falsified."
+  default_prompt: "Use $egoless-fleet. Review this change and record each defect found or hypothesis ruled out. Cite the evidence behind every result."

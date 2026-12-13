@@ -36,8 +36,8 @@ A plan is admitted to this gate only if it writes down what it believes about th
 ## The check
 
 ```bash
-python3 scripts/plan-decay.py --root . docs/plan/batch-07.assumptions.tsv
-python3 scripts/plan-decay.py --root . --digest src/payments.py    # to author an `unchanged` row
+python3 scripts/plan-decay.py --root scripts/fixtures/plan-holds scripts/fixtures/batch-plan.assumptions.tsv   # exit 0
+python3 scripts/plan-decay.py --root scripts/fixtures/plan-holds --digest src/payments.py   # exit 3 — digest for an `unchanged` row
 ```
 
 `--root` is **required and has no default**. It used to default to `.`, which aimed the whole plan at whatever directory the process happened to sit in, without saying so. A create-only plan, every row `absent`, then held vacuously against an unrelated tree and exited **0**. A CI step with the wrong working directory, or an agent shelling out from a subdirectory, is an ordinary condition rather than an attack. And an exit-code-consuming caller cannot see `against .` in the report. Omitting it is now argparse's usage error, exit 2.
@@ -145,15 +145,11 @@ python3 scripts/plan-decay.py --root scripts/fixtures/blind-spot-confusable scri
 # The interpreter's 120 - a std-stream flush failing at SHUTDOWN - never reaches an in-run
 # handler, because argparse exits before them. Both of these are 120 when the same file is
 # given a plain `sys.exit(main())` tail instead; that counterfactual was run, not assumed.
-python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);print(subprocess.run(
-  [sys.executable,"scripts/plan-decay.py","--nope"],stderr=w,stdout=subprocess.DEVNULL).returncode)'   # 2
-python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);print(subprocess.run(
-  [sys.executable,"scripts/plan-decay.py","--help"],stdout=w,stderr=subprocess.DEVNULL).returncode)'   # 2
+python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/plan-decay.py","--nope"],stderr=w,stdout=subprocess.DEVNULL).returncode)'   # exit 2
+python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/plan-decay.py","--help"],stdout=w,stderr=subprocess.DEVNULL).returncode)'   # exit 2
 # And the informational code, which asserts a digest was PRINTED: with stdout dead it used
 # to leave through 3 with nothing written. It leaves through 2.
-python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);print(subprocess.run(
-  [sys.executable,"scripts/plan-decay.py","--root","scripts/fixtures/plan-holds",
-   "--digest","src/payments.py"],stdout=w,stderr=subprocess.DEVNULL).returncode)'                     # 2
+python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/plan-decay.py","--root","scripts/fixtures/plan-holds","--digest","src/payments.py"],stdout=w,stderr=subprocess.DEVNULL).returncode)'   # exit 2
 ```
 
 Thirty-six runs, each proving one thing the others cannot. The pair is `plan-decayed` versus `plan-holds` on *one* assumptions file, so a green cannot come from a friendlier input. `variant-spelling` is the input a plain `Path.exists()` answer would wave straight through. On a case-sensitive filesystem it reports `src/refunds.py` as still absent while a sibling agent's `src/Refunds.py` sits right there, and the plan proceeds to create a second module. Here it halts. `bom-crlf` and `unicode-nfd` are the two inputs an ordinary editor and an ordinary macOS checkout produce; decoded as plain UTF-8, the BOM'd file's first field is `'﻿# saved by a Window…'`, an unknown kind.

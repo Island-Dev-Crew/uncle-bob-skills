@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Trajectory Hygiene"
-  short_description: "The mid-session kill-vs-continue call - contamination never washes out"
+  short_description: "Make the mid-session kill-or-continue call before contamination compounds."
+  default_prompt: "Use $trajectory-hygiene. Review this session for stale assumptions. Should we continue or restart? Identify the evidence worth carrying forward."

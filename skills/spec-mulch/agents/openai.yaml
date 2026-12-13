@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Spec Mulch"
-  short_description: "Specs mulch on merge - the end result plus its standing gates is the specification, never the plan doc"
+  short_description: "Identify temporary plans after a merge and preserve the tests that define the behavior."
+  default_prompt: "Use $spec-mulch. List temporary plans that may have outlived their stories. Identify the standing tests and evidence to preserve. Leave files intact."

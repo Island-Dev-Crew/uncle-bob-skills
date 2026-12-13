@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "QA Script Seat"
-  short_description: "Turn the human-viewpoint QA doc into a deterministic, story-bound executable UI gate"
+  short_description: "Turn a QA procedure into a deterministic, story-bound executable UI gate."
+  default_prompt: "Use $qa-script-seat. Map each QA step to an observable UI assertion. Identify any step that lacks an expected result and list the runtime prerequisites."

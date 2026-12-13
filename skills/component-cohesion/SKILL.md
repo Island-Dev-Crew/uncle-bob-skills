@@ -88,7 +88,7 @@ python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subproce
 # stderr is a pipe whose reader is already gone, on an input-error path
 python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/cohesion-read.py","/nonexistent/map.tsv"],stderr=w).returncode)'                  # exit 2 — io error, not 120
 # stderr closed: the diagnostic must be dropped, never redirected into the verdict stream
-rm -f /tmp/cc-out.txt; python3 scripts/cohesion-read.py /nonexistent/map.tsv 2>&- 1>/tmp/cc-out.txt   # exit 2, and /tmp/cc-out.txt is 0 bytes
+python3 -c 'import os,subprocess,sys;p=subprocess.run([sys.executable,"scripts/cohesion-read.py","/nonexistent/map.tsv"],preexec_fn=lambda:os.close(2),stdout=subprocess.PIPE);sys.exit(p.returncode if not p.stdout else 3)'   # exit 2 — require empty stdout too
 # argparse's own exits must reach the seal too, not re-raise past it
 python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/cohesion-read.py","--nope"],stderr=w,stdout=subprocess.DEVNULL).returncode)'   # exit 2 — usage error, dead stderr pipe, not 120
 python3 -c 'import os,subprocess,sys;r,w=os.pipe();os.close(r);sys.exit(subprocess.run([sys.executable,"scripts/cohesion-read.py","--help"],stdout=w,stderr=subprocess.DEVNULL).returncode)'    # exit 2 — --help text never landed, dead stdout pipe, not 120

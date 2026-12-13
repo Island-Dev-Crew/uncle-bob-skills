@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Human Subagent"
-  short_description: "Curriculum design for the education inversion - run a junior as an agent, same briefs and same deterministic gates, until they can be trusted to direct agents of their own"
+  short_description: "Give a junior developer the same brief and checks used to evaluate an agent."
+  default_prompt: "Use $human-subagent. Design a practice assignment for a junior developer using the same brief and quality checks as the agent. Separate coaching from scoring."

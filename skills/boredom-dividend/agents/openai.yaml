@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Boredom Dividend"
-  short_description: "Revive practices shelved only for boring humans as agent-run gates"
+  short_description: "Revive valuable practices humans abandoned only because they were tedious."
+  default_prompt: "Use $boredom-dividend. Find a valuable check we stopped doing because it was tedious. Sketch one small automation and a fixture that could disprove it."

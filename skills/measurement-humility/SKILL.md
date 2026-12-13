@@ -32,6 +32,8 @@ Only enforced metrics belong here. A rule that no tool measures is not a metric 
 
 ## Running it
 
+For the current pack review, run `python3 scripts/metric-register.py pack-metrics.tsv` from this directory without a date override. The [working register](pack-metrics.tsv) and [review notes](../../docs/metric-review.md) track real decisions. Keep the historical fixtures below fixed so their date boundary cases stay reproducible.
+
 ```
 python3 scripts/metric-register.py [--today YYYY-MM-DD] REGISTER.tsv
 ```
@@ -44,7 +46,7 @@ One verdict per row. `REVIEWED` is clean, and three verdicts are breaches:
 
 Exit `0` clean, `1` breach, `2` for `--help`, usage, an unreadable or non-UTF-8 file, a row without exactly four fields, an unparseable date, an empty register, an internal failure of any kind, or a stream that could not be flushed. Every error path reachable in this script exits `2`, never `1`, probed across fifteen malformed invocations. No line carrying TABs is ever skipped as blank or as a comment.
 
-**Red/green proof.** All seven fixtures ship beside the script. Recompute from this island's directory rather than trusting these lines:
+**Red/green proof.** The historical fixtures ship beside the script. Recompute from this skill’s directory.
 
 ```bash
 python3 scripts/metric-register.py --today 2026-08-21 scripts/fixtures/theatre.tsv       # exit 1
@@ -98,7 +100,7 @@ python3 scripts/metric-register.py --today 2026-08-21 scripts/fixtures/evasion-r
 
 Six well-formed rows, `6 enforced metrics, 6 reviewed`, exit 0. Not one of them names a behaviour anyone could watch for: `probably nothing much`, `nothing I would bet on`, `hard to say honestly`, `see JIRA-4471`, `whatever the last audit said`, `it depends on the team`, plus a *threshold* of `see the platform wiki`. Each dodges the list by a single non-hedge word. Read that green as "this field is not on the evasion list", never as "the corruption clause is real".
 
-**The register holds the pack to its own law.** `pack-metrics.tsv` is not a toy. It is this pack's own enforced metrics: the CRAP ceiling, zero mutants on the diff, the dependency direction, and the validator's F10 and F6 limits, each with its corruption clause and a real date. Two more captured runs, same script, exit codes recomputed the same way:
+**The historical register exercises the clock.** The two runs below use the same five metrics recorded in the original fixture.
 
 ```bash
 python3 scripts/metric-register.py --today 2026-08-21 scripts/fixtures/pack-metrics-bom-crlf-nfd.tsv  # exit 0

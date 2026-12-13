@@ -5,7 +5,7 @@ description: The honest 100% for mutation testing - mutant equivalence is undeci
 
 # Mutant Excusal Ledger: the honest 100%
 
-The hardener seat is "absolutely merciless" (C9): a surviving mutant "must be killed" (C7). This ledger exists because mercilessness runs into a hard limit. Detecting mutant equivalence is undecidable (Budd & Angluin 1982), and 4–39% of mutants are equivalent in practice, so a literal 100% kill score is provably unreachable (grounding: [research/mutation-testing.md](../../research/mutation-testing.md)). The honest 100% is killed + argued-equivalent, nothing unexplained. Every survivor gets either a killing test or a written excusal here, and an unexcused survivor holds the gate red (C4) until one of the two arrives.
+The hardener seat aims to explain every surviving mutant (C7, C9). A test suite can kill every mutant in a given run. In general, deciding program equivalence is undecidable, and equivalent mutants can survive even a strong suite ([research](../../research/mutation-testing.md)). Each survivor needs a killing test or an argument for equivalence. Unexplained survivors keep the gate red (C4).
 
 ## The anti-laundering rule
 
@@ -26,10 +26,9 @@ Keep the ledger beside the run's captured output, at `evidence/<story-slug>/out/
 ```
 M-src/pricing.ts-41-2  src/pricing.ts:41
   mutation:   `<` flipped to `<=` on the loop bound
-  argument:   the loop body indexes items[i] with items.length as the bound; the
-              mutant's extra iteration would throw before producing any observable
-              output difference, so the mutated program computes the same function
-              over the full input domain.
+  argument:   the local index starts at zero and advances by two. The validated
+              upper bound is an odd integer from 1 through 99. Every tested
+              index is even, so the equality case is unreachable.
   excused-by: Claude Fable 5
   head:       full SHA of the run this excusal was ruled at
 ```
@@ -37,6 +36,8 @@ M-src/pricing.ts-41-2  src/pricing.ts:41
 The id is whatever the mutation tool emits: a PIT mutator+line, a Stryker id. The identity contract stays exact: the raw id must match the survivor list byte-for-byte before it excuses anything. Duplicate detection uses a separate reader-visible key. It removes U+200B, U+200C, U+200D, U+FEFF and U+2060 wherever they occur; unwraps Markdown headings, quote, bullet and numbered-list prefixes and links; removes inline emphasis/code decoration; then casefolds. Thus `M1`, `m1`, `` `M1` ``, `> **M1**`, `## M1`, a Markdown link whose visible label is `M1`, `M**1**`, `1. M1`, and an `M1` split by U+200B are one visible ruling even though only raw `M1` matches survivor `M1`. The key is computed before fields are parsed, so a second block is refused before its fields can merge into the first. Pushing the second block off column 0, indenting a numbered marker, or burying an invisible character inside the id changes none of that.
 
 One block per id, one line per field: a mutant ruled on twice, or a field stated twice inside one block, is a ledger a reader and a parser can resolve differently, and the gate refuses it as malformed rather than picking a winner. Four names are read as fields, `mutation`, `argument`, `excused-by` and `head`; a list or quote marker in front of one does not stop it being that field, so `- head:` cannot hide a second `head:`. Every other indented line is text continuing the field above it, which is what lets an argument wrap onto a line opening with a URL or a `note:` of its own. The one thing argument prose may not do is open a line with a mutant id this ledger rules on, in any reader-visible spelling, because that is exactly what a second block looks like. Name the mutant inside the sentence instead. `excused-by` names a seat (`OpenAI Codex`, `Claude Fable 5`, `Jon Isaac`; see [repo law](../../CONTEXT.md)). `head` pins the ruling to the exact code it examined, because an equivalence argument about code that has since moved is void.
+
+An extra iteration that throws where the original returned normally is observable. Keep that mutant open and test the boundary. For the example above, verify both the stride and the validation of the upper bound in the pinned code before granting an excusal.
 
 ## The gate
 

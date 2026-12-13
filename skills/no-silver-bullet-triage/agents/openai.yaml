@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "No Silver Bullet Triage"
-  short_description: "Routes work by Brooks's essential/accidental split - agents take the difficulty our tools impose, a named human decides the items that set what the system means"
+  short_description: "Route accidental complexity to agents and essential meaning to a human decision."
+  default_prompt: "Use $no-silver-bullet-triage. Separate implementation friction from decisions about what this product should mean. Name the decisions that need a human."

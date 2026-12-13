@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Steering Audit"
-  short_description: "Classify standing-prompt rules generative vs checkable; migrate checkables into deterministic gates"
+  short_description: "Separate generative prompt guidance from checkable rules that belong in gates."
+  default_prompt: "Use $steering-audit. Review our AGENTS.md. Which rules need human judgment and which could a tool check? Return a migration plan without editing files."

@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Tests As Spec"
-  short_description: "The unit suite written as the teaching document for the next fresh-context agent - behaviour-stating names, one behaviour per test, the paths a newcomer guesses wrong"
+  short_description: "Write the suite as a teaching document for the next fresh-context agent."
+  default_prompt: "Use $tests-as-spec. Read this test suite as a newcomer. Which behaviors are hard to infer? Suggest clearer test names and missing examples."

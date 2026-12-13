@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Strategy Shelf"
-  short_description: "The old-books curriculum for engineers who direct agents - eight entries from 1968 to 1999, each cut to the ideas that still carry when a model writes the code, plus what to skip"
+  short_description: "Read the old engineering canon through the lens of agent-directed work."
+  default_prompt: "Use $strategy-shelf. Choose one classic engineering reading for this design problem. Give me a question to take back to the code."

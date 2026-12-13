@@ -52,9 +52,9 @@ Three things fail the check, all mechanically: no evidence field, evidence not i
 
 ```bash
 $ printf 'checkout-flow\ttactical\t300\nsplit-billing\tstrategic\t60\tcrap_max=14->5\n' | python3 scripts/strategic-share.py
-tactical       300m                                      checkout-flow
-STRATEGIC       60m  crap_max 14 -> 5                    split-billing
-strategic share 16.67% IN-BAND (band 10-20%); 60m evidenced of 360m
+| tactical       300m                                      checkout-flow
+| STRATEGIC       60m  crap_max 14 -> 5                    split-billing
+| strategic share 16.67% IN-BAND (band 10-20%); 60m evidenced of 360m
 $ echo $?   # → 0
 ```
 

@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Values Not Disciplines"
-  short_description: "Rule-inventory gate - every quality rule names the tool that measures it or is labeled advisory"
+  short_description: "Require each quality rule to name its measuring tool or admit it is advisory."
+  default_prompt: "Use $values-not-disciplines. List our quality rules. Which have a working check, which require judgment and which claim enforcement without evidence?"

@@ -41,9 +41,9 @@ Complexity is a near-free AST pass. Coverage is the dominant cost, and the test 
 
 ```bash
 $ printf 'parse_row\t5\t80\nrender\t9\t40\n' | python3 scripts/crap-score.py --threshold 6
-ok         5.20  comp=5 cov=80%  parse_row
-BREACH    26.50  comp=9 cov=40%  render
-2 functions, 1 over threshold 6
+| ok         5.20  comp=5 cov=80%  parse_row
+| BREACH    26.50  comp=9 cov=40%  render
+| 2 functions, 1 over threshold 6
 $ echo $?   # → 1
 ```
 

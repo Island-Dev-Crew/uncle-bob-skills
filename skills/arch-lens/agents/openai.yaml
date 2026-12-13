@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Arch Lens"
-  short_description: "The agent builds the repo its own drill-down architecture viewer - diagram, dependency arrows, click to submodules, click to code"
+  short_description: "Build a drill-down architecture viewer with dependencies and links to code."
+  default_prompt: "Use $arch-lens. Show this repository as a map of modules and dependencies with links to code. Keep the view outside the repository."

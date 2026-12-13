@@ -66,7 +66,7 @@ Extracting the graph is your stack's job (`go list -deps`, `jdeps`, dependency-c
 The checker is the tool at the end of C14's pattern: *"another deterministic tool… That goes into a nice tight little specification file that the agents cannot violate. There's another little checker that runs at the end"*. And it runs inside C4's loop: *"you must change the code until this tool says that it's okay."*
 
 ```bash
-python3 scripts/stability-check.py components.json --max-distance 0.5
+python3 scripts/stability-check.py scripts/fixtures/clean-components.json --max-distance 0.5   # exit 0
 ```
 
 Exit `0` green, `1` violations, `2` usage/IO/malformed spec. The three are deliberately distinct: a broken spec must never read as a verdict.

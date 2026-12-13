@@ -62,37 +62,37 @@ Rows are TSV: `rule <TAB> measure`. A comment is narrow, and it is the same narr
 
 ```bash
 $ python3 scripts/rule-inventory.py --root scripts/fixtures/harness scripts/fixtures/harness-dirty.tsv
-MEASURED   per-function CRAP ceiling at 6  [python3 tools/crap-score.py --threshold 6]
-PROSE-ONLY keep the code clean  [prose, not a tool: be]
-PROSE-ONLY write good tests  [prose, not a tool: manual]
-NO-OP      no hardcoded secrets  ['true' always exits 0 — a gate that cannot go red is not a gate]
-PROSE-ONLY keep it simple  [named tool does not resolve under --root: tools/simplicity-check.py]
-PROSE-ONLY architecture stays layered  [sentence shape, not a command: sort out the layering]
-PROSE-ONLY complexity stays low  [sentence shape, not a command: look at complexity in review]
-PROSE-ONLY long functions caught early  [sentence shape, not a command: head off long functions early]
-NO-OP      secrets scanned in CI  ['true' always exits 0 — a gate that cannot go red is not a gate]
-NO-OP      dependencies audited  ['true' always exits 0 — a gate that cannot go red is not a gate]
-PROSE-ONLY nothing reaches outside the harness  [named tool does not resolve under --root: ../../../../../../../etc/hosts]
-PROSE-ONLY rules are inventoried  [named tool does not resolve under --root: scripts/rule-inventory.py]
-PROSE-ONLY simplicity checked by a module  [-m module does not resolve: simplicity_check]
-PROSE-ONLY quality bar documented  [named tool is not executable: ./GUIDELINES.md]
-PROSE-ONLY secrets scanned, deeply wrapped  [wrapper chain names no command: env env env env env env env env env true]
-15 rules, 1 measured, 0 advisory, 14 unmeasured-and-unlabeled
+| MEASURED   per-function CRAP ceiling at 6  [python3 tools/crap-score.py --threshold 6]
+| PROSE-ONLY keep the code clean  [prose, not a tool: be]
+| PROSE-ONLY write good tests  [prose, not a tool: manual]
+| NO-OP      no hardcoded secrets  ['true' always exits 0 — a gate that cannot go red is not a gate]
+| PROSE-ONLY keep it simple  [named tool does not resolve under --root: tools/simplicity-check.py]
+| PROSE-ONLY architecture stays layered  [sentence shape, not a command: sort out the layering]
+| PROSE-ONLY complexity stays low  [sentence shape, not a command: look at complexity in review]
+| PROSE-ONLY long functions caught early  [sentence shape, not a command: head off long functions early]
+| NO-OP      secrets scanned in CI  ['true' always exits 0 — a gate that cannot go red is not a gate]
+| NO-OP      dependencies audited  ['true' always exits 0 — a gate that cannot go red is not a gate]
+| PROSE-ONLY nothing reaches outside the harness  [named tool does not resolve under --root: ../../../../../../../etc/hosts]
+| PROSE-ONLY rules are inventoried  [named tool does not resolve under --root: scripts/rule-inventory.py]
+| PROSE-ONLY simplicity checked by a module  [-m module does not resolve: simplicity_check]
+| PROSE-ONLY quality bar documented  [named tool is not executable: ./GUIDELINES.md]
+| PROSE-ONLY secrets scanned, deeply wrapped  [wrapper chain names no command: env env env env env env env env env true]
+| 15 rules, 1 measured, 0 advisory, 14 unmeasured-and-unlabeled
 $ echo $?   # → 1
 
 $ python3 scripts/rule-inventory.py --root scripts/fixtures/harness scripts/fixtures/harness-clean.tsv
-MEASURED   per-function CRAP ceiling at 6  [python3 tools/crap-score.py --threshold 6]
-MEASURED   no outward dependencies across the layer fence  [tools/dep-check.sh]
-MEASURED   tests pass under coverage  [python3 -m covgate --cov=src]
-ADVISORY   prefer editorial layout over template grids  [labeled advisory]
-ADVISORY   module boundaries read well to a human reviewer  [labeled advisory]
-5 rules, 3 measured, 2 advisory, 0 unmeasured-and-unlabeled
+| MEASURED   per-function CRAP ceiling at 6  [python3 tools/crap-score.py --threshold 6]
+| MEASURED   no outward dependencies across the layer fence  [tools/dep-check.sh]
+| MEASURED   tests pass under coverage  [python3 -m covgate --cov=src]
+| ADVISORY   prefer editorial layout over template grids  [labeled advisory]
+| ADVISORY   module boundaries read well to a human reviewer  [labeled advisory]
+| 5 rules, 3 measured, 2 advisory, 0 unmeasured-and-unlabeled
 $ echo $?   # → 0
 
 $ python3 scripts/rule-inventory.py --root scripts/fixtures/harness scripts/fixtures/harness-hash-prefixed-rule.tsv
-PROSE-ONLY #123 no hardcoded secrets  [prose, not a tool: be]
-MEASURED   per-function CRAP ceiling at 6  [python3 tools/crap-score.py --threshold 6]
-2 rules, 1 measured, 0 advisory, 1 unmeasured-and-unlabeled
+| PROSE-ONLY #123 no hardcoded secrets  [prose, not a tool: be]
+| MEASURED   per-function CRAP ceiling at 6  [python3 tools/crap-score.py --threshold 6]
+| 2 rules, 1 measured, 0 advisory, 1 unmeasured-and-unlabeled
 $ echo $?   # → 1
 ```
 

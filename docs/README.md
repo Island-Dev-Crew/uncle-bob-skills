@@ -10,6 +10,9 @@ The public front door stays task-oriented. This page routes readers who want the
 
 | Need | Start here |
 |---|---|
+| Watch a checker pass, fail or return no verdict | [Try one skill](getting-started.md) |
+| Understand the complexity and mutation defaults | [Metric review](metric-review.md) |
+| Propose a change or report a concern | [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) |
 | Choose a skill | [The 50-skill catalog](catalog.md) |
 | Understand how the skills compose | [Pack context and two laws](../CONTEXT.md) |
 | See what the pack deliberately does not own | [Companion boundaries](../COMPANION.md) |

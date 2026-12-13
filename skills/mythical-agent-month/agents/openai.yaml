@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Mythical Agent Month"
-  short_description: "Brooks's law generalised to agent fleets - communication paths grow as n(n-1)/2 while only partitionable work divides, so size the fleet before the handoffs eat the margin"
+  short_description: "Size a fleet before communication paths consume the value of parallel work."
+  default_prompt: "Use $mythical-agent-month. Estimate when adding another agent costs more coordination than it saves. Separate serial work from parallel work."

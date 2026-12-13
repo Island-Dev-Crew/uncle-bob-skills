@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Structure Interrogation"
-  short_description: "Extract the agent's own model of the structure it built, correct it - the human designs the re-partition"
+  short_description: "Extract the agent's model of what it built so a human can correct the partition."
+  default_prompt: "Use $structure-interrogation. Explain how this change partitions the system. Identify assumptions about ownership that a human needs to confirm."

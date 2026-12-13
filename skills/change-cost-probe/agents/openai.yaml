@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Change Cost Probe"
-  short_description: "Measure minutes or tokens per story and gate the trend — a rising cost of change is mess accumulating, and the measured price sets planning depth"
+  short_description: "Measure minutes or tokens per story and gate a rising cost-of-change trend."
+  default_prompt: "Use $change-cost-probe. Compare minutes or tokens per finished story over time. Show whether similar changes are getting more expensive."

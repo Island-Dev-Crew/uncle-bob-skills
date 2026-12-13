@@ -74,7 +74,7 @@ The partition term divides only the partitionable share. Shared-context work doe
 
 ```bash
 python3 scripts/fleet-cost.py <plan-file>
-python3 scripts/fleet-cost.py --help      # -h is accepted as the same flag
+python3 scripts/fleet-cost.py --help      # exit 0 — usage only
 ```
 
 | Exit | Meaning |

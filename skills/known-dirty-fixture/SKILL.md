@@ -12,7 +12,7 @@ The pressure is sharpest on *generated* gates. The pack's whole method is *"poin
 ## The ritual
 
 1. **Build the dirty fixture alongside the gate.** Write a minimal artifact that embodies exactly the violation class the gate exists to catch: the wrong name, the missing field, the smell, the forbidden dependency. Write it from the *rule*, before or while the gate is written. Then the fixture encodes what a violation is, independently of how the gate happens to detect one.
-2. **RED.** Run the gate on the dirty fixture. Require failure (non-zero exit). If the gate passes it, the gate guards nothing. Fix the gate; the fixture stands.
+2. **RED.** Run the gate on the dirty fixture. Require its documented violation code and check the diagnostic for the intended rule. An input error, crash or interruption leaves the gate unverified. If the gate passes the dirty input, fix the gate and keep the fixture.
 3. **GREEN.** Run the gate on the known-good fixture. Require a pass (exit 0). A gate that rejects known-good is a false-positive machine, and it trains everyone to ignore it.
 4. **Keep both fixtures in the repo, beside the gate.** They are the gate's evidence and its regression bed; deleting them returns the gate to unverified.
 5. **Re-run the pair on every gate change.** A modified gate is a new gate. When a new violation class appears, extend the dirty fixture first (watch it go red), then teach the gate.
@@ -36,15 +36,21 @@ Each hole you close this way earns a fixture of its own, so the next reader inhe
 
 ## One command
 
-[`scripts/prove-gate.sh`](scripts/prove-gate.sh) runs the whole ritual: gate on bad fixture must fail, gate on good fixture must pass, anything else exits non-zero.
+[`scripts/prove-gate.sh`](scripts/prove-gate.sh) expects a checker that returns **1 for a violation** and **0 for a pass**. For other conventions use a reviewed adapter that maps only documented verdicts. If a checker also uses 1 for crashes, inspect its diagnostics and fix that ambiguity before trusting the pair.
 
 ```bash
 <this-skill-dir>/scripts/prove-gate.sh <bad-fixture> <good-fixture> -- <gate-command...>
-# e.g., proving this pack's own validator — run from the pack root:
-skills/known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/bad-island scripts/fixtures/good-island -- python3 scripts/validate-island.py
+# From this skill's directory, with the pack verification dependencies installed
+./scripts/prove-gate.sh ../../scripts/fixtures/bad-island ../../scripts/fixtures/good-island -- python3 ../../scripts/validate-island.py   # exit 0
 ```
 
-The fixture path is appended as the gate command's final argument.
+The wrapper executes a trusted checker with each fixture path as its final argument. Run the checker directly first to see the diagnostics. The wrapper suppresses them and compares statuses only.
+
+| Wrapper exit | Meaning |
+|---|---|
+| 0 | The checker returned 1 on bad input and 0 on good input. |
+| 1 | The checker passed the bad input or rejected the good input. |
+| 2 | No verdict. Check the command, fixtures, output stream and checker status. The wrapper stops on any checker exit outside 0 and 1, including 130 for interruption. |
 
 ## Enforced vs advisory
 
@@ -54,14 +60,18 @@ The fixture path is appended as the gate command's final argument.
 
 ### This gate's own red/green proof
 
-`prove-gate.sh` judges a *gate*, so its fixture pair is a pair of gates in [`scripts/fixtures/`](scripts/fixtures/). Run from this island's directory:
+The [fixtures](scripts/fixtures/) include a rubber stamp, a working checker and a checker that reports a fault. Run from this skill's directory.
 
 ```bash
 ./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- ./scripts/fixtures/dirty-gate.sh   # exit 1
 ./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- ./scripts/fixtures/clean-gate.sh   # exit 0
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- bash scripts/fixtures/faulty-gate.sh   # exit 2
+./scripts/prove-gate.sh scripts/fixtures/sample-good.txt scripts/fixtures/sample-bad.txt -- bash scripts/fixtures/faulty-gate.sh   # exit 2
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-bad.txt -- ./scripts/fixtures/clean-gate.sh   # exit 1
+./scripts/prove-gate.sh scripts/fixtures/missing.txt scripts/fixtures/sample-good.txt -- ./scripts/fixtures/clean-gate.sh   # exit 2
 ```
 
-`dirty-gate.sh` is a rubber stamp (`exit 0` always), so it is rejected: "FAIL red: … it guards nothing". `clean-gate.sh` is a real checker (no `TODO` may remain), so it is accepted: "ACCEPTED: red/green proven". Both exit codes were observed in this island's hardening run. Recompute them instead of trusting this line.
+`dirty-gate.sh` always passes. `clean-gate.sh` rejects the TODO marker. `faulty-gate.sh` returns 2 on that marker. Only the working checker with the correct fixture pair earns acceptance.
 
 ## Construction proof
 

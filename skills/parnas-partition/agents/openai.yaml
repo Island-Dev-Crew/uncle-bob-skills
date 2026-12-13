@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Parnas Partition"
-  short_description: "Judges a module boundary by the design decision it hides and rejects any split that cannot name one"
+  short_description: "Reject a module boundary that cannot name the design decision it hides."
+  default_prompt: "Use $parnas-partition. Name the design decision each module hides. Which boundaries would force unrelated modules to change together?"

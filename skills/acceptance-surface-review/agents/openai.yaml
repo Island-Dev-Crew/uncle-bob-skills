@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Acceptance Surface Review"
-  short_description: "What a human actually reads once agents write the code - acceptance spec and QA procedure, widened by blast radius"
+  short_description: "Define what a human still reads when agents write the implementation."
+  default_prompt: "Use $acceptance-surface-review. Given the risk tier I supplied, list the artifacts I should inspect before approving this change. Flag missing evidence."

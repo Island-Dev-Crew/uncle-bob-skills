@@ -4,7 +4,9 @@
 #
 # Usage: prove-gate.sh <bad-fixture> <good-fixture> -- <gate-command> [args...]
 # The gate command is run twice, with each fixture path appended as its final
-# argument. Exit 0 iff gate(bad) is non-zero AND gate(good) is zero.
+# argument. The checker must reserve exit 1 for violations and 0 for passes.
+# Exit 0 for the expected pair, 1 for a wrong verdict, 2 for no verdict
+# (usage, missing input, report failure, or any checker status outside 0/1).
 # A dead stdout must not become the verdict. `gate.sh … | head` closes the pipe early, the next
 # write takes SIGPIPE, and the shell dies at 128+13 = 141 — a code this script's table does not
 # name, arriving after the work was already done correctly. Handling the signal turns that into
@@ -12,31 +14,40 @@
 trap 'exit 2' PIPE
 set -u
 
-usage() { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+report() { printf '%s\n' "$1" || exit 2; }
 
 [ $# -ge 4 ] || usage
 bad=$1; good=$2; shift 2
 [ "$1" = "--" ] || usage
 shift
 
-[ -e "$bad" ]  || { echo "MISSING red fixture: $bad" >&2; exit 1; }
-[ -e "$good" ] || { echo "MISSING green fixture: $good" >&2; exit 1; }
+[ -e "$bad" ]  || { echo "MISSING red fixture: $bad" >&2; exit 2; }
+[ -e "$good" ] || { echo "MISSING green fixture: $good" >&2; exit 2; }
 
 "$@" "$bad" >/dev/null 2>&1; red=$?
+case "$red" in
+  0|1) ;;
+  *) echo "NO VERDICT on red fixture (checker exit $red)" >&2; exit 2 ;;
+esac
 "$@" "$good" >/dev/null 2>&1; green=$?
+case "$green" in
+  0|1) ;;
+  *) echo "NO VERDICT on green fixture (checker exit $green)" >&2; exit 2 ;;
+esac
 
 status=0
 if [ "$red" -eq 0 ]; then
-  echo "FAIL red: gate passed the known-bad fixture ($bad) — it cannot fail, so it guards nothing"
+  report "FAIL red: gate passed the known-bad fixture ($bad) — it guards nothing here"
   status=1
 else
-  echo "OK   red: gate failed the known-bad fixture (exit $red)"
+  report "OK   red: gate failed the known-bad fixture (exit $red)"
 fi
 if [ "$green" -ne 0 ]; then
-  echo "FAIL green: gate rejected the known-good fixture ($good, exit $green)"
+  report "FAIL green: gate rejected the known-good fixture ($good, exit $green)"
   status=1
 else
-  echo "OK   green: gate passed the known-good fixture"
+  report "OK   green: gate passed the known-good fixture"
 fi
-[ "$status" -eq 0 ] && echo "ACCEPTED: red/green proven — this gate may guard"
+[ "$status" -eq 0 ] && report "ACCEPTED: red/green proven for this fixture pair"
 exit "$status"

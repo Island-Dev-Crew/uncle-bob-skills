@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "CRAP Gate"
-  short_description: "Per-function CRAP ceiling as a fix-until-green gate on agent-written code"
+  short_description: "Put a per-function ceiling on complexity weighted by test coverage."
+  default_prompt: "Use $crap-gate. Score these functions using complexity and coverage. Show the breaches and call out what the coverage number cannot tell us."

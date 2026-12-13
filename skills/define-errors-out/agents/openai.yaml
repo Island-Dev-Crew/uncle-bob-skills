@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Define Errors Out"
-  short_description: "Delete error cases by redesigning the API instead of adding another handler for them"
+  short_description: "Remove error cases by redesigning the API instead of adding another handler."
+  default_prompt: "Use $define-errors-out. Identify error cases this API could make impossible. Propose a boundary change and explain what callers would lose."

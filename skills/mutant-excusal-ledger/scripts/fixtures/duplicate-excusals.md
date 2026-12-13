@@ -7,9 +7,9 @@
 
 M-src/pricing.ts-41-2  src/pricing.ts:41
   mutation:   `<` flipped to `<=` on the loop bound
-  argument:   the loop body indexes items[i] with items.length as the bound, so the
-              mutant's extra iteration throws before any observable output differs
-              and the mutated program computes the same function.
+  argument:   the local index starts at zero and advances by two. The validated
+              upper bound is an odd integer from 1 through 99. Every tested
+              index is even, so the equality case is unreachable.
 
 M-src/pricing.ts-58-1  src/pricing.ts:58
   mutation:   `+` swapped to `-` in the discount accumulator

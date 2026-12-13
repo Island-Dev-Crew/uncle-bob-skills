@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Boy Scout Ratchet"
-  short_description: "Baseline-and-ratchet on touched files - no file leaves worse than it arrived, with a project budget for legacy adoption"
+  short_description: "Ensure every touched file leaves measurably no worse than it arrived."
+  default_prompt: "Use $boyscout-ratchet. Compare touched files with their baseline. Identify regressions separately from pre-existing debt."

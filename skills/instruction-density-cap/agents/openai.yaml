@@ -1,4 +1,5 @@
 # model-invoked skill — interface metadata only
 interface:
   display_name: "Instruction Density Cap"
-  short_description: "A countable ceiling on simultaneous directives in one prompt - counts them, caps them per model class, and fails the prompt past it"
+  short_description: "Put a countable ceiling on simultaneous directives in one prompt."
+  default_prompt: "Use $instruction-density-cap. Count simultaneous directives in this prompt and compare them to the selected model budget. Suggest where to split the task."
