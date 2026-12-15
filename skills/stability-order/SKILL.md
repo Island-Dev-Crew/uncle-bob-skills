@@ -105,7 +105,7 @@ The dirty run exits `1` on a well-formed spec, printing all three verdict kinds 
 
 ```bash
 bash ../known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/dirty-components.json \
-  scripts/fixtures/clean-components.json -- python3 scripts/stability-check.py   # exit 0, ACCEPTED
+  scripts/fixtures/clean-components.json --strict -- python3 scripts/stability-check.py   # exit 0, ACCEPTED
 ```
 
 Deleting either fixture returns the gate to `unverified`.

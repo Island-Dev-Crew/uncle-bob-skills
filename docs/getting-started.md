@@ -25,7 +25,7 @@ Run each block separately in an interactive shell. The first and third checks de
 skills/known-dirty-fixture/scripts/prove-gate.sh \
   skills/known-dirty-fixture/scripts/fixtures/sample-bad.txt \
   skills/known-dirty-fixture/scripts/fixtures/sample-good.txt \
-  -- skills/known-dirty-fixture/scripts/fixtures/dirty-gate.sh
+  --strict -- skills/known-dirty-fixture/scripts/fixtures/dirty-gate.sh
 ```
 
 **Expect exit 1 and `FAIL red`.** The checker passed the unfinished file. You just demonstrated why a green build can be misleading.
@@ -36,7 +36,7 @@ skills/known-dirty-fixture/scripts/prove-gate.sh \
 skills/known-dirty-fixture/scripts/prove-gate.sh \
   skills/known-dirty-fixture/scripts/fixtures/sample-bad.txt \
   skills/known-dirty-fixture/scripts/fixtures/sample-good.txt \
-  -- skills/known-dirty-fixture/scripts/fixtures/clean-gate.sh
+  --strict -- skills/known-dirty-fixture/scripts/fixtures/clean-gate.sh
 ```
 
 **Expect exit 0 and `ACCEPTED`.** This checker rejected the unfinished example with exit 1 and accepted the completed example with exit 0. The result covers these two cases.
@@ -47,7 +47,7 @@ skills/known-dirty-fixture/scripts/prove-gate.sh \
 skills/known-dirty-fixture/scripts/prove-gate.sh \
   skills/known-dirty-fixture/scripts/fixtures/sample-bad.txt \
   skills/known-dirty-fixture/scripts/fixtures/sample-good.txt \
-  -- bash skills/known-dirty-fixture/scripts/fixtures/faulty-gate.sh
+  --strict -- bash skills/known-dirty-fixture/scripts/fixtures/faulty-gate.sh
 ```
 
 **Expect exit 2 and `NO VERDICT`.** The checker could not evaluate the bad file. Run it directly to diagnose the problem before drawing a conclusion.
@@ -62,14 +62,14 @@ For a second example with Python 3.10+, run a real complexity check against the 
 skills/known-dirty-fixture/scripts/prove-gate.sh \
   skills/crap-gate/scripts/fixtures/dirty-over-ceiling.tsv \
   skills/crap-gate/scripts/fixtures/clean-under-ceiling.tsv \
-  -- python3 skills/crap-gate/scripts/crap-score.py --threshold 6
+  --strict -- python3 skills/crap-gate/scripts/crap-score.py --threshold 6
 ```
 
 Expect exit 0. Now [see why a function with no tests can still pass](metric-review.md).
 
 ## Keep an existing checker
 
-The default is 0 for a pass and 1 for a violation. If your checker documents another distinct code for violations, set it explicitly. This example runs the [code 7 checker](../skills/known-dirty-fixture/scripts/fixtures/code-seven.sh) included with the pack.
+The `--strict` option requires 0 for a pass and 1 for a violation. If your checker documents another distinct code for violations, set it explicitly. This example runs the [code 7 checker](../skills/known-dirty-fixture/scripts/fixtures/code-seven.sh) included with the pack.
 
 ```bash
 skills/known-dirty-fixture/scripts/prove-gate.sh \
@@ -78,9 +78,9 @@ skills/known-dirty-fixture/scripts/prove-gate.sh \
   --violation-code 7 -- bash skills/known-dirty-fixture/scripts/fixtures/code-seven.sh
 ```
 
-Expect exit 0. Without the option the same pair yields 2. Choose only a documented violation code from 1 to 125. Review diagnostics before trusting a checker. If it uses the same code for an error, this wrapper cannot distinguish the outcomes.
+Expect exit 0. With `--strict` instead, the same pair yields 2. Choose only a documented violation code from 1 to 125. Review diagnostics before trusting a checker. If it uses the same code for an error, this wrapper cannot distinguish the outcomes.
 
-When upgrading from 2.2, route missing inputs and unexpected checker exits to the **no verdict** path (2). Older wrappers returned 1 for a missing fixture and accepted any nonzero exit from the bad input. Keep release decisions on hold until the check itself can run.
+A 2.2 command with neither option keeps its old exit codes and prints a warning on stderr. It returns 1 for missing fixtures. Any nonzero exit on the bad input followed by a pass on the good input can yield 0, including a crash. Treat that result as unverified. Add `--strict` before `--` or specify a violation code before using the result as evidence. Handle exit 2 as **no verdict**.
 
 ## Give this to an agent
 

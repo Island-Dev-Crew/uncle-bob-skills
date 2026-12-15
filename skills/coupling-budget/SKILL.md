@@ -95,7 +95,7 @@ python3 scripts/coupling-budget.py scripts/fixtures/collapsed-rollup.json   # ex
 python3 scripts/coupling-budget.py scripts/fixtures/over-budget-only.json   # exit 1 — OVER-BUDGET is the only violation
 python3 scripts/coupling-budget.py scripts/fixtures/over-budget-only.json --budget 2   # exit 0 — the same file, one budget higher
 python3 scripts/coupling-budget.py scripts/fixtures/unjustified-only.json   # exit 1 — UNJUSTIFIED is the only violation
-bash ../known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/dirty-change.json scripts/fixtures/clean-change.json -- python3 scripts/coupling-budget.py   # exit 0, ACCEPTED
+bash ../known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/dirty-change.json scripts/fixtures/clean-change.json --strict -- python3 scripts/coupling-budget.py   # exit 0, ACCEPTED
 ```
 
 The dirty run exits **1** on a well-formed spec, raising all three verdict kinds at once: `OVER-BUDGET added 3, budget 1`, `THIN-REASON billing to platform (reason 3 visible chars, minimum 20)`, `UNJUSTIFIED web to platform (no justification entry)`. It fails on the check, not on the parse.

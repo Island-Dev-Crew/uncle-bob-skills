@@ -2,13 +2,13 @@
 
 ## v2.3.0 — 2026-12-14
 
-**Migration for Known-Dirty Fixture.** Checkers using 0 for success and 1 for violations work as before. For other violation codes, use `--violation-code N` before `--` as shown in the [walkthrough](docs/getting-started.md). Missing fixtures now return 2 (no verdict) instead of 1. A crash or unexpected exit can no longer count as a violation simply because it is nonzero.
+**Known-Dirty Fixture keeps the 2.2 exit codes for existing commands.** Unqualified calls warn on stderr and label a matched pair unverified on stdout because any nonzero checker exit can mask a crash. All current pack checks use `--strict` or `--violation-code N` before `--` for evidence. Only the two compatibility examples deliberately exercise the legacy interface. [Upgrade a checker](docs/getting-started.md#keep-an-existing-checker).
 
-Review evidence applies only to the commit it names. Earlier reviews of `bb30390` and `6eb2a40` do not cover the follow-up changes. Check the [release record](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the final revision and its evidence.
+Review evidence applies only to the commit it names. Earlier reviews of `bb30390`, `6eb2a40` and `ade1ff5` do not cover the follow-up changes. Check the [release record](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the final revision and its evidence.
 
 - Fixed the demonstration checker’s false pass on missing input. Added direct proof cases for input errors and both sample files.
 - Aligned the skills’ guidance for reporting embedded directives. Show the source and a redacted excerpt. Keep sensitive details out of the finding.
-- Shortened the discovery descriptions for all 50 skills while preserving the numbered roster and skill names. The catalog checker now reports the total character count and flags descriptions outside the pack’s 60–200 character range.
+- Shortened the discovery descriptions for all 50 skills while preserving the numbered roster and skill names. Shorter descriptions can change automatic routing. No model routing or speed improvement has been measured. If a host picks a different skill, select the original name explicitly or use the numbered finder. The catalog checker now reports the total character count and flags descriptions outside the pack’s 60–200 character range.
 - Added [offline search and planning prompts](docs/working-with-agents.md) for any skill. The finder only reads the local catalog. A prompt cannot enforce tool permissions.
 - Catalog regeneration now refuses a symlinked directory or destination and replaces the file atomically. Missing PyYAML and disconnected output return 2, keeping checker faults distinct from a stale catalog.
 - Made the documented proof suite runnable with `--strict`. Examples now use bundled inputs, distinguish transcript output from commands, and propagate child failures. The verifier itself is unchanged.

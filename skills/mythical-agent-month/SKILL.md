@@ -98,7 +98,7 @@ The pack's own acceptance ritual agrees ([`known-dirty-fixture`](../known-dirty-
 
 ```bash
 bash ../known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/oversized-fleet.txt \
-  scripts/fixtures/right-sized-fleet.txt -- python3 scripts/fleet-cost.py   # exit 0, ACCEPTED
+  scripts/fixtures/right-sized-fleet.txt --strict -- python3 scripts/fleet-cost.py   # exit 0, ACCEPTED
 ```
 
 A gate that only ever saw the input its author imagined is not hardened. So the same violation was re-run through the encodings a real editor or CI produces: a UTF-8 BOM plus CRLF line endings on the *dirty* plan. It still lands on the same verdict:

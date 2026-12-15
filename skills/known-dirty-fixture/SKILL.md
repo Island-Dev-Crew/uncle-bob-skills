@@ -36,17 +36,19 @@ Each hole you close this way earns a fixture of its own, so the next reader inhe
 
 ## One command
 
-[`scripts/prove-gate.sh`](scripts/prove-gate.sh) defaults to **1 for a violation** and **0 for a pass**. If your checker reserves a different code for violations, pass `--violation-code N` between the two fixtures and `--`. Use an integer from 1 through 125 without leading zeros. Never map a code shared by errors and violations. For checkers with several violation codes use an adapter that distinguishes each one from errors.
+[`scripts/prove-gate.sh`](scripts/prove-gate.sh) in `--strict` mode requires **1 for a violation** and **0 for a pass**. Use strict mode for new integrations. If your checker reserves a different code for violations, pass `--violation-code N` in place of `--strict`. Use an integer from 1 through 125 without leading zeros. Never map a code shared by errors and violations. For checkers with several violation codes use an adapter that distinguishes each one from errors.
 
 ```bash
-<this-skill-dir>/scripts/prove-gate.sh <bad-fixture> <good-fixture> -- <gate-command...>
+<this-skill-dir>/scripts/prove-gate.sh <bad-fixture> <good-fixture> --strict -- <gate-command...>
 # From this skill's directory, with the pack verification dependencies installed
-./scripts/prove-gate.sh ../../scripts/fixtures/bad-island ../../scripts/fixtures/good-island -- python3 ../../scripts/validate-island.py   # exit 0
+./scripts/prove-gate.sh ../../scripts/fixtures/bad-island ../../scripts/fixtures/good-island --strict -- python3 ../../scripts/validate-island.py   # exit 0
 ```
+
+**Compatibility with 2.2.** Omitting both options keeps the old exit codes. Missing fixtures return 1. Any nonzero status on the bad input followed by zero on the good input still returns 0, even when the first check crashed. The compatibility warning goes to stderr. The success message now says “Unverified” instead of “ACCEPTED”. Never use this result as release evidence. Upgrade existing invocations to an explicit mode after checking the checker’s documented statuses.
 
 The wrapper executes a trusted checker with each fixture path as its final argument. Run the checker directly first to see the diagnostics. The wrapper suppresses them and compares statuses only.
 
-| Wrapper exit | Meaning |
+| Strict wrapper exit | Meaning |
 |---|---|
 | 0 | The checker returned the configured violation code on bad input and 0 on good input. |
 | 1 | The checker passed the bad input or rejected the good input. |
@@ -55,7 +57,7 @@ The wrapper executes a trusted checker with each fixture path as its final argum
 
 ## Enforced vs advisory
 
-- `enforced` — the red/green acceptance itself: `prove-gate.sh` exits non-zero unless red-on-bad AND green-on-good both hold (syntax-checked with `bash -n`, run live below).
+- `enforced` — in explicit strict or mapped mode, only the documented violation on bad input followed by 0 on good input passes. Legacy mode preserves the weaker 2.2 exit contract.
 - `enforced` — this island's own structure: the pack validator `../../scripts/validate-island.py` checks F1–F11 mechanically, exit-code gated.
 - `advisory` — fixture *quality*: whether the dirty fixture truly embodies the violation class, whether it was written from the rule rather than from the gate's behavior, and whether the pair is re-run on every gate change. No hook wires the pair into CI today, so steps 1 and 5 rest on discipline until a later wave installs one.
 
@@ -64,25 +66,32 @@ The wrapper executes a trusted checker with each fixture path as its final argum
 The [fixtures](scripts/fixtures/) include a rubber stamp, a working checker and a checker that reports a fault. Run from this skill's directory.
 
 ```bash
-./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- ./scripts/fixtures/dirty-gate.sh   # exit 1
-./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- ./scripts/fixtures/clean-gate.sh   # exit 0
-./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- bash scripts/fixtures/faulty-gate.sh   # exit 2
-./scripts/prove-gate.sh scripts/fixtures/sample-good.txt scripts/fixtures/sample-bad.txt -- bash scripts/fixtures/faulty-gate.sh   # exit 2
-./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-bad.txt -- ./scripts/fixtures/clean-gate.sh   # exit 1
-./scripts/prove-gate.sh scripts/fixtures/missing.txt scripts/fixtures/sample-good.txt -- ./scripts/fixtures/clean-gate.sh   # exit 2
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --strict -- ./scripts/fixtures/dirty-gate.sh   # exit 1
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --strict -- ./scripts/fixtures/clean-gate.sh   # exit 0
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --strict -- bash scripts/fixtures/faulty-gate.sh   # exit 2
+./scripts/prove-gate.sh scripts/fixtures/sample-good.txt scripts/fixtures/sample-bad.txt --strict -- bash scripts/fixtures/faulty-gate.sh   # exit 2
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-bad.txt --strict -- ./scripts/fixtures/clean-gate.sh   # exit 1
+./scripts/prove-gate.sh scripts/fixtures/missing.txt scripts/fixtures/sample-good.txt --strict -- ./scripts/fixtures/clean-gate.sh   # exit 2
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/missing.txt   # exit 2
 bash scripts/fixtures/faulty-gate.sh   # exit 2
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/   # exit 2
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/sample-bad.txt   # exit 2
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/sample-good.txt   # exit 0
-./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- bash scripts/fixtures/code-seven.sh   # exit 2
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --strict -- bash scripts/fixtures/code-seven.sh   # exit 2
 ./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --violation-code 7 -- bash scripts/fixtures/code-seven.sh   # exit 0
 ./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-bad.txt --violation-code 7 -- bash scripts/fixtures/code-seven.sh   # exit 1
 ./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --violation-code 7 -- bash scripts/fixtures/faulty-gate.sh   # exit 2
 ./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --violation-code 130 -- bash scripts/fixtures/code-seven.sh   # exit 2
 ```
 
-`dirty-gate.sh` always passes. `clean-gate.sh` rejects the TODO marker. `faulty-gate.sh` returns 2 on that marker. The alternate checker returns 7 for a TODO. It earns acceptance only with the matching code and the correct fixture pair.
+`dirty-gate.sh` always passes. `clean-gate.sh` rejects the TODO marker. `faulty-gate.sh` returns 2 on that marker. The alternate checker returns 7 for a TODO. Strict checks require the matching code and correct fixture pair.
+
+The following two tests pin the old interface for existing scripts. The first accepts a code without verifying its meaning. Never use that outcome to authorize a release.
+
+```bash
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- bash scripts/fixtures/code-seven.sh   # exit 0
+./scripts/prove-gate.sh scripts/fixtures/missing.txt scripts/fixtures/sample-good.txt -- ./scripts/fixtures/clean-gate.sh   # exit 1
+```
 
 ## Construction proof
 
@@ -99,7 +108,7 @@ This island demonstrates its own discipline twice, both runs captured in its bui
 ## Done when
 
 - [ ] The dirty fixture and the good fixture both live in the repo, beside the gate.
-- [ ] `prove-gate.sh <bad> <good> -- <gate>` exits 0 in a single run.
+- [ ] `prove-gate.sh <bad> <good> --strict -- <gate>` exits 0 in a single run.
 - [ ] The exact pair command is written down where the gate lives, so anyone can recompute the acceptance instead of trusting it.
 
 **No gate guards until it has failed — red on the dirty fixture, green on the clean one, both kept in the repo.**

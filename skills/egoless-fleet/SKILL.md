@@ -82,7 +82,7 @@ python3 scripts/review-record.py scripts/fixtures/smuggled-comment.md   # exit 2
 python3 scripts/review-record.py scripts/fixtures/smuggled-cr.md        # exit 2
 python3 scripts/review-record.py scripts/fixtures/invisible-id.md       # exit 2
 python3 scripts/review-record.py scripts/fixtures/default-ignorable-id.md   # exit 2
-bash ../known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/bare-approval.md scripts/fixtures/hunted.md -- python3 scripts/review-record.py   # exit 0
+bash ../known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/bare-approval.md scripts/fixtures/hunted.md --strict -- python3 scripts/review-record.py   # exit 0
 ```
 
 `bare-approval.md` is three `#` lines ending in "LGTM, ship it"; it fails on the count, not on a parse error. `malformed-entry.md` fails on a lowercase `found`, a keyword with no id, and a bare `LGTM otherwise`, each named by line. `duplicate-id.md` is CRLF-encoded and collides `café`/`café` (NFC vs NFD), `R2`/`r2`, and `R3`/fullwidth `Ｒ３`. `hunted.md` carries 2 FOUND and 3 FALSIFIED. `bom-crlf.md` is byte-identical ordinary editor output, BOM and CRLF, and it passes, so the encoding path is proven green as well as red.
