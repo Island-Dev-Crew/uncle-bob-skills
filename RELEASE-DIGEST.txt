@@ -4,4 +4,4 @@
 # are intentionally out of band; use a signed tag or authenticated release asset.
 format: uncle-bob-skills-release-digest-v1
 files: 773
-manifest-sha256: 8b2b678ffe37a97efc6c9ef3b35c4aadf8ebf9942e244d99fb850886030faf1c
+manifest-sha256: 95baac89c3b0ccdc593cbda362cf5c3e8e16b3d019e5ab7e8ffb0123c0fbae4d
