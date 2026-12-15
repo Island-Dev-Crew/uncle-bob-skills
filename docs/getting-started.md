@@ -67,6 +67,21 @@ skills/known-dirty-fixture/scripts/prove-gate.sh \
 
 Expect exit 0. Now [see why a function with no tests can still pass](metric-review.md).
 
+## Keep an existing checker
+
+The default is 0 for a pass and 1 for a violation. If your checker documents another distinct code for violations, set it explicitly. This example runs the [code 7 checker](../skills/known-dirty-fixture/scripts/fixtures/code-seven.sh) included with the pack.
+
+```bash
+skills/known-dirty-fixture/scripts/prove-gate.sh \
+  skills/known-dirty-fixture/scripts/fixtures/sample-bad.txt \
+  skills/known-dirty-fixture/scripts/fixtures/sample-good.txt \
+  --violation-code 7 -- bash skills/known-dirty-fixture/scripts/fixtures/code-seven.sh
+```
+
+Expect exit 0. Without the option the same pair yields 2. Choose only a documented violation code from 1 to 125. Review diagnostics before trusting a checker. If it uses the same code for an error, this wrapper cannot distinguish the outcomes.
+
+When upgrading from 2.2, route missing inputs and unexpected checker exits to the **no verdict** path (2). Older wrappers returned 1 for a missing fixture and accepted any nonzero exit from the bad input. Keep release decisions on hold until the check itself can run.
+
 ## Give this to an agent
 
 Load the [whole pack](../README.md#install-the-pack) and choose [Known-Dirty Fixture](../skills/known-dirty-fixture/SKILL.md). Supply the checker and the two example files you want reviewed.

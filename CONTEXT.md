@@ -75,6 +75,8 @@ What this policy cannot cover, stated rather than implied: a signal the interpre
 
 ## Verification
 
+Some proof blocks prefix captured output lines with `| ` to separate them from commands. The prefix is editorial. Omit it when comparing the transcript with actual output.
+
 ```bash
 python3 scripts/validate-island.py skills/*/     # 600 checks across 50 islands
 python3 scripts/verify-proofs.py --strict        # runs eligible, sequenced proofs and reports every other candidate

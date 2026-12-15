@@ -36,7 +36,7 @@ Each hole you close this way earns a fixture of its own, so the next reader inhe
 
 ## One command
 
-[`scripts/prove-gate.sh`](scripts/prove-gate.sh) expects a checker that returns **1 for a violation** and **0 for a pass**. For other conventions use a reviewed adapter that maps only documented verdicts. If a checker also uses 1 for crashes, inspect its diagnostics and fix that ambiguity before trusting the pair.
+[`scripts/prove-gate.sh`](scripts/prove-gate.sh) defaults to **1 for a violation** and **0 for a pass**. If your checker reserves a different code for violations, pass `--violation-code N` between the two fixtures and `--`. Use an integer from 1 through 125 without leading zeros. Never map a code shared by errors and violations. For checkers with several violation codes use an adapter that distinguishes each one from errors.
 
 ```bash
 <this-skill-dir>/scripts/prove-gate.sh <bad-fixture> <good-fixture> -- <gate-command...>
@@ -48,9 +48,9 @@ The wrapper executes a trusted checker with each fixture path as its final argum
 
 | Wrapper exit | Meaning |
 |---|---|
-| 0 | The checker returned 1 on bad input and 0 on good input. |
+| 0 | The checker returned the configured violation code on bad input and 0 on good input. |
 | 1 | The checker passed the bad input or rejected the good input. |
-| 2 | No verdict. Check the command, fixtures, output stream and checker status. The wrapper stops on any checker exit outside 0 and 1, including 130 for interruption. |
+| 2 | No verdict. Check the command, fixtures, output stream and checker status. The wrapper stops on any checker exit outside 0 and the configured violation code, including 130 for interruption. |
 | SIGINT | Interrupting the wrapper itself can terminate it by signal (usually reported as 130 by the shell). Discard the incomplete run. |
 
 ## Enforced vs advisory
@@ -75,9 +75,14 @@ bash scripts/fixtures/faulty-gate.sh   # exit 2
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/   # exit 2
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/sample-bad.txt   # exit 2
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/sample-good.txt   # exit 0
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt -- bash scripts/fixtures/code-seven.sh   # exit 2
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --violation-code 7 -- bash scripts/fixtures/code-seven.sh   # exit 0
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-bad.txt --violation-code 7 -- bash scripts/fixtures/code-seven.sh   # exit 1
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --violation-code 7 -- bash scripts/fixtures/faulty-gate.sh   # exit 2
+./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt --violation-code 130 -- bash scripts/fixtures/code-seven.sh   # exit 2
 ```
 
-`dirty-gate.sh` always passes. `clean-gate.sh` rejects the TODO marker. `faulty-gate.sh` returns 2 on that marker. Only the working checker with the correct fixture pair earns acceptance.
+`dirty-gate.sh` always passes. `clean-gate.sh` rejects the TODO marker. `faulty-gate.sh` returns 2 on that marker. The alternate checker returns 7 for a TODO. It earns acceptance only with the matching code and the correct fixture pair.
 
 ## Construction proof
 

@@ -2,9 +2,9 @@
 
 ## v2.3.0 — 2026-12-14
 
-**Breaking compatibility change for Known-Dirty Fixture.** The wrapper now accepts only 1 for a violation and 0 for a pass. Missing fixtures and checker exits outside that pair return 2 for no verdict. Previously, a missing fixture returned 1 and any nonzero checker status on bad input could count as a violation. Adapt other checker conventions before upgrading.
+**Migration for Known-Dirty Fixture.** Checkers using 0 for success and 1 for violations work as before. For other violation codes, use `--violation-code N` before `--` as shown in the [walkthrough](docs/getting-started.md). Missing fixtures now return 2 (no verdict) instead of 1. A crash or unexpected exit can no longer count as a violation simply because it is nonzero.
 
-Review evidence applies only to the commit it names. The earlier review of `bb30390` does not cover the follow-up changes. Check the [release record](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the final revision and its evidence.
+Review evidence applies only to the commit it names. Earlier reviews of `bb30390` and `6eb2a40` do not cover the follow-up changes. Check the [release record](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the final revision and its evidence.
 
 - Fixed the demonstration checker’s false pass on missing input. Added direct proof cases for input errors and both sample files.
 - Aligned the skills’ guidance for reporting embedded directives. Show the source and a redacted excerpt. Keep sensitive details out of the finding.

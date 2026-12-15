@@ -9,6 +9,8 @@
 
 [**Try one skill with Bash**](docs/getting-started.md) · [All 50 prompts](docs/catalog.md) · [Install](#install-the-pack) · [Verify](#verify-the-pack) · [Contribute](CONTRIBUTING.md)
 
+**No terminal?** Open [the interactive gallery](https://skill-bazaar.islanddevcrew.app/#pack=uncle-bob) and choose **Plan only**. Or read [#01 Seat Relay](skills/seat-relay/SKILL.md) and sketch who should receive one small story, what evidence they need and when they should send it back.
+
 ## Start by outcome
 
 **Would your tests notice a broken change?** Start with [#15 Known-Dirty Fixture](docs/getting-started.md). Give two checkers the same bad file. One passes everything. The other catches the TODO left in a payment function. See which one earns your trust before you let it guard a build.
