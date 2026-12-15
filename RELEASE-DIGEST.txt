@@ -3,5 +3,5 @@
 # Covers every tracked entry except this file. Commit and tree identity
 # are intentionally out of band; use a signed tag or authenticated release asset.
 format: uncle-bob-skills-release-digest-v1
-files: 769
-manifest-sha256: 130fc375c2a823ceca9dc5eff4d4c45d4d757312a1a46d46826378e8241ada1b
+files: 772
+manifest-sha256: aa19efd2211fce74c48eb5cb76e8d665afff4e54584abe062e86c3219c49c305
