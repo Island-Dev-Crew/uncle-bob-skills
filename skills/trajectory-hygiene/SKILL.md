@@ -1,6 +1,6 @@
 ---
 name: trajectory-hygiene
-description: Mid-session context stewardship - the kill-vs-continue call on a running context window, because a context has momentum and contamination never washes out. Reach for it mid-task when a session drifts or fixates on a dead idea, the topic pivots, or the window fills past the smart zone - "this session feels poisoned", "should I kill this context or keep going", "the agent keeps going back to that". Differentiator - owns only the mid-session lane; the context ending ritual is handoff's seat and doc-level economy is writing-for-agents' seat.
+description: Decide whether to reset or continue a session mid-task. Use when context fills up, the topic pivots, an agent fixates on a dead idea or a session drifts.
 ---
 
 # Trajectory Hygiene: kill or continue

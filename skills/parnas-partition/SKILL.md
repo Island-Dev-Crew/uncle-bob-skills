@@ -1,6 +1,6 @@
 ---
 name: parnas-partition
-description: The decomposition criterion from Parnas 1972 - a module boundary is judged by the design decision it HIDES, never by the processing step it performs, so every proposed module must name its secret or the split is rejected. Reach for it when an agent proposes a new module, package, or file split, when a repartition plan comes back from interrogating the agents about structure, or when someone says "split this module", "where should the boundary go", "decompose by secrets", "what does this module hide", or "why does one change touch six files". Differentiator - this island owns only the question that decides WHERE a boundary goes; depth vocabulary and the deletion test, interface token economics, cohesion sizing, and duplicate-fact detection all live on neighbouring islands.
+description: Place module boundaries by the design decision each hides. Use when a file or package split is proposed, a partition needs review or one change touches many files.
 ---
 
 # Parnas Partition: a module is a secret, not a step

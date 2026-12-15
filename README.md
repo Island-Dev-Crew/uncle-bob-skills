@@ -25,6 +25,17 @@ These are editorial starting points based on the symptom you can observe. The pa
 
 **[Browse the six outcomes](docs/catalog.md#choose-an-outcome)** · 36 tool-backed skills · 14 playbooks · [Combine skills](#power-user-loops)
 
+### Find one skill locally
+
+From a trusted checkout with Python 3.10+, search the catalog or print a planning prompt for one skill. The finder needs no packages, model or network connection.
+
+```bash
+python3 scripts/find-skill.py mutation
+python3 scripts/find-skill.py --brief 15
+```
+
+The first command lists three ways to approach mutation testing. The second prints a prompt for **Known-Dirty Fixture**. [See how to keep the agent’s scope small](docs/working-with-agents.md) and move from planning to a check you can reproduce.
+
 > [!NOTE]
 > Check the [release page](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the commit and its review evidence. The [changelog](CHANGELOG.md) explains earlier corrections. Local checks cover the specific claims below.
 

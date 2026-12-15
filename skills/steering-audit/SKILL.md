@@ -1,6 +1,6 @@
 ---
 name: steering-audit
-description: Audit a standing prompt (CLAUDE.md, AGENTS.md, a system prompt) into a before/after rule inventory. Every rule is classified generative (must shape generation, stays in the priority zone) or checkable (has a mechanical test, migrates out into a deterministic gate), because steering decays and gates do not (C3, C4). Use when a rules file has grown past trust, when hardening an agent fleet's prompts, or when the user says "audit my CLAUDE.md", "my agent ignores its rules", or "move rules into hooks". Differentiator - it owns only the classification and the migration; hook and denylist mechanics belong to agent-guardrails, tool-vs-model routing to model-routing, prompt wording to writing-for-agents.
+description: Audit AGENTS.md, CLAUDE.md or a system prompt when rules go ignored. Use to separate generation guidance from mechanically checkable rules ready for hooks or gates.
 ---
 
 # Steering Audit: guidelines out, gates in

@@ -1,6 +1,6 @@
 ---
 name: tests-as-spec
-description: The unit suite written as the teaching document for the next fresh-context agent, carrying names that state behaviour, arrangement that shows the module's shape, one behaviour per test, and the paths a newcomer guesses wrong. Reach for it when the reader of your tests is an agent that will not open the implementation, when a suite has to survive being handed to a context that never met its author, or when someone says "tests as documentation", "my test names say nothing", "make this suite readable for the next agent", "the tests should explain the system". Differentiator - this island owns the unit suite as a document for a reader; the story-level acceptance contract and the proof that the suite bites belong to neighbouring islands.
+description: Write unit tests as documentation for a fresh agent. Use when test names hide behavior, a suite needs clearer examples or a reader must learn without opening implementation.
 ---
 
 # Tests as Spec: the suite is the document

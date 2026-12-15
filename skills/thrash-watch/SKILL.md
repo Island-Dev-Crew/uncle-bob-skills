@@ -1,6 +1,6 @@
 ---
 name: thrash-watch
-description: Live recognition of agent thrash - the struggle Uncle Bob says novices fail to see - read from a running agent's behavior (break-one-fix-another chains, circling, the outright give-up), plus the ordered intervention ladder that clears it. Reach for it while supervising a working agent that seems stuck, or when the user says "the agent keeps breaking things", "it's going in circles", "is this agent thrashing", or "it just apologized and changed two lines again". It reports by default - the destructive rungs of its ladder need an explicit repair ask. Differentiator - it watches the agent's behavior only; debugging the code is diagnose's seat, and the respawn rung executes via trajectory-hygiene.
+description: Recognize a live agent going in circles, breaking one thing to fix another or giving up. Report by default. Destructive interventions require an explicit repair request.
 ---
 
 # Thrash Watch: see the struggle

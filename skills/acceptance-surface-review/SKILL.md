@@ -1,6 +1,6 @@
 ---
 name: acceptance-surface-review
-description: Fixes what a human actually reads once agents write the code - the Gherkin acceptance spec and the QA procedure, never the implementation, with the surface widened by blast radius until code itself enters it on genuinely dangerous paths. Reach for it when standing up human review over agent-generated work, when a reviewer has started walking generated diffs line by line, or when the user says "what am I supposed to review", "acceptance surface", "do I need to read this code", or "criticality tiers for review". Differentiator - this island owns the review SURFACE and its criticality scaling only; the artifacts are the specifier seat's, their red-green binding is the gherkin gate's, and the verdict ceremony belongs to the Forge.
+description: Choose what a human must review in agent work. Use for line-by-line diff fatigue, acceptance specs, QA walkthroughs or deciding when risk warrants reading the code.
 ---
 
 # Acceptance Surface Review: read the spec, not the diff

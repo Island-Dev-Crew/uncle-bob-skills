@@ -1,6 +1,6 @@
 ---
 name: conceptual-integrity-owner
-description: Names the one human mind that owns a system's design and holds that no merged design change is legitimate without that owner's recorded sign-off - the strategic seat agents do not fill, because they are strong tactically and weak strategically. Reach for it when a design decision is about to land unowned, when the answer to "who decided this" is a committee or an agent poll, or on "who owns this design", "conceptual integrity", "do we need an architect anymore", "add another agent to figure out the structure". Differentiator - this island owns WHO holds the design and what their sign-off covers; the head-bound verdict ceremony belongs to the Forge, the human reading surface to acceptance-surface-review, and essential-versus-accidental routing to no-silver-bullet-triage.
+description: Name the human who owns a system’s design and signs off on changes. Use when architecture decisions lack an owner or rest on a committee vote or agent poll.
 ---
 
 # Conceptual Integrity Owner: one mind holds the design

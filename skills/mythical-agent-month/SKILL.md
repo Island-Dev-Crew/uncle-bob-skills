@@ -1,6 +1,6 @@
 ---
 name: mythical-agent-month
-description: Brooks's law generalised to agent fleets - adding agents to a late project adds coordination surface, not progress, because communication paths grow as n(n-1)/2 while only partitionable work actually divides. Reach for it when deciding how many agents to run at once, when a fleet looks busy but the story is not landing sooner, or on "how many agents should I run", "add more agents", "fleet sizing", "would a bigger fleet be faster", "why is parallel slower". Differentiator - it sizes the FLEET and prices its coordination surface, so a serial relay of specialists and a crowd of peers can be compared as numbers rather than vibes.
+description: Size a fleet by coordination cost and divisible work. Use when adding more agents, comparing parallel work to a serial relay or asking why a busy team is slower.
 ---
 
 # Mythical Agent Month: coordination surface is what a crowd costs

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Exercise the catalog CLI in a disposable copy. Exit 0 on success, 1 on test failure."""
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,6 +12,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CatalogTest(unittest.TestCase):
+    def test_checker_failures_are_not_staleness(self):
+        script = ROOT / "scripts/check-catalog.py"
+        reader, writer = os.pipe()
+        os.close(reader)
+        with os.fdopen(writer, "wb") as pipe:
+            child = subprocess.run([sys.executable, str(script)], stdout=pipe)
+            self.assertEqual(child.returncode, 2)
+        child = subprocess.run([sys.executable, "-I", "-S", str(script)], capture_output=True)
+        self.assertEqual(child.returncode, 2)
+        self.assertIn(b"requirements.txt", child.stderr)
+
     def test_rejects_stale_missing_and_misdirected_entries(self):
         with tempfile.TemporaryDirectory() as name:
             copy = Path(name)
@@ -42,16 +54,43 @@ class CatalogTest(unittest.TestCase):
             page = copy / "docs/catalog.md"
             original = page.read_bytes()
             page.write_bytes(original.replace(b"01 ", b"91 ", 1))
+            check(2, "--w")
             self.assertIn("Stale catalog", check(1))
             check(0, "--write")
             self.assertEqual(original, page.read_bytes())
+            target = copy / "elsewhere.md"
+            target.write_bytes(b"unrelated")
+            page.unlink()
+            page.symlink_to(target)
+            check(2, "--write")
+            self.assertEqual(b"unrelated", target.read_bytes())
+            page.unlink()
+            os.link(target, page)
+            check(0, "--write")
+            self.assertEqual(b"unrelated", target.read_bytes())
+            self.assertEqual(original, page.read_bytes())
+            docs = copy / "docs"
+            docs.rename(copy / "moved-docs")
+            docs.symlink_to(copy / "moved-docs", target_is_directory=True)
+            check(2, "--write")
+            docs.unlink()
+            (copy / "moved-docs").rename(docs)
             ui = copy / "skills/seat-relay/agents/openai.yaml"
             source = ui.read_text(encoding="utf-8")
             ui.write_text(source.replace("$seat-relay", "$other"), encoding="utf-8")
             self.assertIn("starter prompt", check(2))
             self.assertEqual(original, page.read_bytes())
             ui.write_text(source, encoding="utf-8")
-            (copy / "skills/seat-relay/SKILL.md").rename(copy / "moved.md")
+            skill_file = copy / "skills/seat-relay/SKILL.md"
+            content = skill_file.read_text(encoding="utf-8")
+            for bad in ("true", "x" * 201, "short"):
+                lines = content.splitlines(keepends=True)
+                lines[2] = f"description: {bad}\n"
+                skill_file.write_text("".join(lines), encoding="utf-8")
+                self.assertIn("discovery", check(2, "--write"))
+                self.assertEqual(original, page.read_bytes())
+            skill_file.write_text(content, encoding="utf-8")
+            skill_file.rename(copy / "moved.md")
             self.assertIn("historical number", check(2, "--write"))
             self.assertEqual(original, page.read_bytes())
 

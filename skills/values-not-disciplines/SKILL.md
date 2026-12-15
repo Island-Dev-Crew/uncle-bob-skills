@@ -1,6 +1,6 @@
 ---
 name: values-not-disciplines
-description: Rule-inventory gate over a harness's quality rules - each rule must name the tool that measures it or carry an explicit advisory label, so a prose-only rule like be clean, write good tests, or keep it simple is ruled a breach instead of passing as a standard. Reach for it when checking whether a harness's quality bar is real, before trusting a rules file you inherited, or when someone says "every rule needs a tool", "is this rule actually enforced", or "we told the agent to write clean code". Differentiator - it asks of every rule, wherever that rule lives, whether a measuring tool is named at all; which side of the prompt-versus-gate line a rule belongs on is steering-audit's seat, and retuning a threshold's number is threshold-port's.
+description: Check that each quality rule names a measuring tool or carries an advisory label. Use to audit inherited standards or ask whether “write clean code” is actually enforced.
 ---
 
 # Values Not Disciplines: name the tool or say advisory

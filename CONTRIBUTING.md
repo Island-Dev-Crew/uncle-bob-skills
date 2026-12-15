@@ -12,16 +12,19 @@ Read the affected `SKILL.md`, the [pack principles](CONTEXT.md) and the [compani
 
 Edit the skill’s `agents/openai.yaml` to change its display name, short description or starter prompt. The prompt starts with `Use $skill-name. ` and describes a concrete task. The generator takes numbers from the historical roster, groups from its own table and tool status from top-level Python or shell scripts. Keep the prompts usable with the skill’s actual inputs.
 
+Keep the `SKILL.md` discovery description to 60–200 printable characters. Name the task, when it applies and any important limits on action. Leave procedures in the body. The catalog checker applies this narrower budget to the published pack. The general island validator still accepts descriptions up to 1,024 characters.
+
 After installing the [pinned dependencies](requirements.txt), run these commands from the root.
 
 ```bash
 python3 scripts/check-catalog.py --write
 python3 scripts/check-catalog.py
 python3 scripts/self-test-catalog.py
+python3 scripts/self-test-find-skill.py
 git diff --check
 ```
 
-Review the rendered catalog and its links. The checker detects stale output, missing skills and misdirected prompts. A person still needs to judge the wording.
+Review the rendered catalog and its links. The checker detects stale output, missing skills and misdirected prompts. The finder tests cover number and name lookups, ambiguous queries, malformed entries and broken output streams. A person still needs to judge the wording. [Try a routing exercise](docs/working-with-agents.md#check-a-model-before-giving-it-more-access) before claiming model compatibility.
 
 ## Changing a checker
 

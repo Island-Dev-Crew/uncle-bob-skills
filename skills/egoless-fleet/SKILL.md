@@ -1,6 +1,6 @@
 ---
 name: egoless-fleet
-description: Review posture for agent-written work - a review starts from the assumption that defects exist and goes hunting for them, and the record it leaves must be a found-or-falsified list rather than a bare approval. Reach for it when a diff an agent wrote is about to be approved, when a reviewer reports no issues at all, or when someone says 'looks good to me', 'LGTM, ship it', 'the agent says it is correct', 'nothing to flag'. Differentiator - this island owns the posture and what a review record must contain; who may review and what a verdict binds belongs to the cross-family-review ceremony, and durable findings graduate to a finding register.
+description: Review agent-written diffs for defects with a record of what was found or ruled out. Use before approval, after a bare LGTM or when a reviewer reports nothing to flag.
 ---
 
 # Egoless Fleet: the review still has to hunt

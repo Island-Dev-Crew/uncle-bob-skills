@@ -1,6 +1,6 @@
 ---
 name: essence-pointer
-description: Specify a tool by exemplar - a live working reference (unclebob/swarm-forge, crap4java/crap4go/crap4clj) is the whole spec for a customized local equivalent, with parity proven against the exemplar's own test suite where one exists. Use when adopting one of Uncle Bob's swarm or gate tools, porting a checker to your own stack, or the user says "build us our own crap tool", "point the agents at that repo and make one for us", or "study it, don't vendor it". Differentiator - the exemplar stays upstream as spec, never as dependency; trust of the built copy is a separate red-fixture acceptance, not this island's claim.
+description: Treat a working repository as the spec for a local tool or port, including swarm-forge and CRAP checkers. Use when parity matters and the exemplar must stay upstream.
 ---
 
 # Essence Pointer: the exemplar is the spec

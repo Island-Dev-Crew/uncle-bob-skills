@@ -1,6 +1,6 @@
 ---
 name: human-subagent
-description: Curriculum design for Uncle Bob's education inversion - a junior joining an agent-heavy team is run AS an agent, given the same task briefs and held to the same deterministic gates, spending months deliberately unproductive, until they can be trusted to direct agents of their own. Reach for it when onboarding a junior or a career-changer into an agent fleet, when planning what a new hire actually does for their first six months, or on "how do juniors learn anything now", "what do we do with new grads", "how should I train someone to run agents", "is there still an entry-level path". Differentiator - it designs the drill and its scoring only; the reading list is strategy-shelf, live struggle-spotting is thrash-watch, and the machinery that delivers lessons and remembers them belongs to the Forge.
+description: Design and score gated practice tasks for new grads, juniors and career changers. Use when planning how a new hire learns to direct agents by first doing the work.
 ---
 
 # Human Subagent: run the junior as an agent

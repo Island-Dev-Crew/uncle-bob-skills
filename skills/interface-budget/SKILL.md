@@ -1,6 +1,6 @@
 ---
 name: interface-budget
-description: Prices a module in context tokens and holds the agent to interface plus interface comment plus tests before any implementation is opened, with every implementation load logged against a closed vocabulary of reasons; the ledger is a self-report and the shipped gate scores that accounting, not the behaviour. Reach for it when a task is about to pull whole source files into the window, when auditing why a session's context filled up, or when the user says "interface budget", "why did it read the implementation", "log the files you loaded", or "what did this module cost us". Differentiator - this island owns the token accounting and the load ledger only; depth vocabulary and the deletion test, interface-comment content, and cohesion sizing all live on neighbouring islands.
+description: Audit interface-first reading costs in tokens from a self-reported ledger. Use when whole files fill the context window or a session needs to justify opening implementation.
 ---
 
 # Interface Budget: what the module costs to use

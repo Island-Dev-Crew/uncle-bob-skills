@@ -1,6 +1,6 @@
 ---
 name: comment-as-spec
-description: Interface comments treated as the machine-readable spec an agent acts from - every exported symbol states what the abstraction is and what a caller must honor, with no implementation showing through. Reach for it when a model calls a module it never opened, when reviewing or generating a public API, or when the user says "interface comment", "document the exports", "docstring lint", "the comment leaks implementation", or "can you use this without reading the body". Differentiator - this island owns the content of one symbol's comment and the leak test on it; token accounting for interface-first loading and duplicate knowledge across modules belong to neighboring islands.
+description: Review public API comments as caller contracts. Use for export documentation, docstring lint, implementation leaks or a model using an interface without reading the body.
 ---
 
 # Comment as Spec: the interface is the only thing the agent reads

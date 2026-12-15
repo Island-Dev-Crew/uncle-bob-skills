@@ -1,6 +1,6 @@
 ---
 name: structure-interrogation
-description: Extract the agent's own model of the structure it actually built - what the modules are, how each interrelates with the others, how they talk - then correct that model against the structure you intended. Reach for it after agents have built or grown a codebase and nobody has checked what shape it really took, or when the user says "interrogate the structure", "ask the agents what they built", or "what are the modules here, really". Differentiator - arch-survey mines change-history for refactor candidates; this island interrogates the agent's mental model, and the re-partition design stays human-held.
+description: Ask agents what modules they built and how those modules communicate. Use after codebase growth to compare their account with the structure a human intended.
 ---
 
 # Structure Interrogation: ask the agents what they built

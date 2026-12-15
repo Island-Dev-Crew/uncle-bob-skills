@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Render the catalog from skill metadata. Exit 0 current, 1 stale, 2 invalid or I/O."""
 import argparse
+import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 
-import yaml
+try:
+    import yaml
+except ImportError:
+    yaml = None
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = (
@@ -21,6 +26,23 @@ GROUPS = (
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def discovery(root):
+    """The public pack keeps a tighter description budget than the general validator."""
+    sizes = []
+    for path in sorted((root / "skills").glob("*/SKILL.md")):
+        header = re.match(r"\A---\n(.*?)\n---(?:\n|$)", path.read_text(encoding="utf-8"), re.S)
+        metadata = yaml.safe_load(header.group(1)) if header else None
+        slug = path.parent.name
+        require(isinstance(metadata, dict) and metadata.get("name") == slug,
+                f"{slug}: discovery name must match the skill directory")
+        description = metadata.get("description")
+        require(isinstance(description, str) and description == description.strip()
+                and description.isprintable() and 60 <= len(description) <= 200,
+                f"{slug}: expected a discovery description of 60–200 printable characters")
+        sizes.append(len(description))
+    return f"Discovery descriptions: {sum(sizes)} characters total, {max(sizes)} longest."
 
 
 def render(root):
@@ -44,7 +66,7 @@ def render(root):
             name, job, prompt = (ui[key] for key in ("display_name", "short_description", "default_prompt"))
             for value in (name, job, prompt):
                 require(isinstance(value, str) and value.strip() and value == value.strip()
-                        and len(value.splitlines()) == 1 and not re.search(r"[<>\[\]]", value),
+                        and value.isprintable() and not re.search(r"[<>\[\]]", value),
                         f"{slug}: expected single-line plain text in interface metadata")
             prefix = f"Use ${slug}. "
             example = prompt.removeprefix(prefix)
@@ -75,24 +97,58 @@ def render(root):
     ])
 
 
+def publish(path, data):
+    # Replace the entry instead of truncating a file that might have other hard links.
+    stream = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    temporary = Path(stream.name)
+    try:
+        with stream:
+            stream.write(data)
+            os.fchmod(stream.fileno(), 0o644)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--write", action="store_true", help="Regenerate docs/catalog.md")
     args = parser.parse_args()
     path = ROOT / "docs/catalog.md"
     try:
+        require(yaml is not None, "install PyYAML from requirements.txt")
+        require(not path.parent.is_symlink() and not path.is_symlink(),
+                "expected a local docs directory and catalog file")
+        require(not path.exists() or path.is_file(), "expected a regular catalog file")
         data = render(ROOT).encode("utf-8")
+        summary = discovery(ROOT)
         if args.write:
-            path.write_bytes(data)
+            publish(path, data)
         if path.read_bytes() != data:
             print("Stale catalog. Review metadata, then run python3 scripts/check-catalog.py --write")
             return 1
         print("Catalog matches all 50 skills, numbers, titles, kinds and prompts.")
+        print(summary)
         return 0
-    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as error:
+    except Exception as error:
         print(f"Cannot check catalog: {error}", file=sys.stderr)
         return 2
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        code = main() if sys.stdout is not None and sys.stderr is not None else 2
+    except SystemExit as exc:
+        code = 0 if exc.code == 0 else 2
+    except (KeyboardInterrupt, OSError):
+        code = 2
+    for stream in (sys.stdout, sys.stderr):
+        if stream is None:
+            continue
+        try:
+            stream.flush()
+        except OSError:
+            with open(os.devnull, "wb") as sink:
+                os.dup2(sink.fileno(), stream.fileno())
+            code = 2
+    sys.exit(code)

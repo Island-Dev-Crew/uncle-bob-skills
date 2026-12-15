@@ -1,6 +1,6 @@
 ---
 name: spec-mulch
-description: Treat a story spec as scaffolding that mulches on merge. It exists to launch one story through the relay and comes down once that story has merged and a human confirms; the durable specification is the end result plus its standing gates (gherkin, tests, the dependency fence), never the plan doc. Reach for it on a repair-shaped ask - "can I delete the spec now", or a merged story's spec file still sitting in the repo - and on an audit-shaped ask, where the scan's verdict is the whole deliverable. Retain-shaped asks are answered with an argument and never a deletion, so "keep the spec updated", "archive the specs", or a specs folder proposed as living documentation get the durable-home table and the drift case instead. Differentiator - it mulches plan documents, not code (throwaway code is prototype's seat), and it is a named divergence from spec-pipeline's publish-the-spec rule.
+description: Audit, retain, archive or retire temporary story specs. Use for stale plans or living-doc requests. Report only on audits. Deletion requires a merged story and human confirmation.
 ---
 
 # Spec Mulch: the spec dies on merge

@@ -1,6 +1,6 @@
 ---
 name: qa-script-seat
-description: The relay's exit seat - turn the written human-viewpoint QA procedure into a deterministic executable script that drives the real system through its UI and returns a binary pass/fail verdict bound to its story. Use when a story's QA document exists and needs its executable gate, when the user says 'turn this QA doc into a script', 'make the QA procedure executable', or 'wire the QA verdict gate'. Differentiator - this seat generates and binds the executable; runtime assertion mechanics belong to computer-use-smoke, and a live agent's judgment is never the verdict.
+description: Turn a written QA procedure into a story-bound executable UI check. Use when a walkthrough needs observable assertions and a deterministic pass or fail verdict.
 ---
 
 # QA Script Seat: the relay's exit gate

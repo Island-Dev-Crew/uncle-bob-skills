@@ -1,6 +1,6 @@
 ---
 name: mutant-hunt
-description: The merciless hardener gate - prove a story's tests can fail by injecting single-operator mutants into the diff's covered lines, then demanding zero non-equivalent survivors on the diff, never a global score, under a runtime budget cap. Reach for it after a story's suite goes green, when the question becomes whether the tests would actually catch a break - "run mutation testing on this diff", "harden this story", "any surviving mutants", "would these tests catch anything". On a diagnostic ask it reports the surviving mutants and stops there; writing the kill-tests is the repair mode a human asks for. Differentiator - this island owns only the metric and its budget; excusing an equivalent survivor belongs to mutant-excusal-ledger, and the gate's loop plumbing belongs to agent-guardrails and archipelago.
+description: Run budgeted mutation testing on a green story’s diff. Use to report surviving mutants and check whether tests catch breaks. Only write tests on a repair request such as “harden this story”.
 ---
 
 # Mutant Hunt: zero survivors on the diff

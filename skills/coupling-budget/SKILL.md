@@ -1,6 +1,6 @@
 ---
 name: coupling-budget
-description: Treats every cross-module edge a change adds to the edge sets it is handed as spend against a declared budget - each added edge carries a written reason or the gate goes red, and the count itself is capped so prose cannot buy unlimited coupling. Reach for it when reviewing an agent diff that reaches into a module it never touched before, before fanning parallel agents across module lanes, or on trigger phrases like 'coupling budget', 'the agent added a new dependency', 'why does this import cross modules', 'how much coupling did that change add'. Differentiator - this island owns the budget on coupling a change ADDS; declared layering direction belongs to the sibling dependency-fence, computed instability and abstractness to stability-order, and cohesion sizing to component-cohesion.
+description: Check new cross-module dependencies in a diff against a coupling budget. Use when an import crosses a boundary, a reason is missing or agents will work on modules in parallel.
 ---
 
 # Coupling Budget: every new edge is spent, not free

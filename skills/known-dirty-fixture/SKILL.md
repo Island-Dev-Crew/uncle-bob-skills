@@ -1,6 +1,6 @@
 ---
 name: known-dirty-fixture
-description: Acceptance ritual for any gate, checker, linter rule, or validator before it may guard anything - a gate earns authority only by first failing RED on a known-bad fixture, then passing GREEN on a known-good one, both kept in the repo beside it. Use when generating or adopting a checker, wiring a new CI gate, or when someone says 'add a validator', 'prove the gate works', or 'the gate passed so we are fine'. Differentiator - this island owns gate acceptance only; what each gate checks is that gate island's own concern, and empirical skill improvement is skill-tune's seat.
+description: Prove a new or inherited checker, validator, lint rule or CI gate fails on known-bad input and passes on good input. Use before trusting a green result.
 ---
 
 # Known-Dirty Fixture: no gate is trusted until it has failed

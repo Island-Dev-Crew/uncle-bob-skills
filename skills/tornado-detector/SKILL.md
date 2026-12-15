@@ -1,6 +1,6 @@
 ---
 name: tornado-detector
-description: Trend alarm on files-touched-per-change - Ousterhout's tactical tornado caught while it is still blowing, now that a fast agent can smear one design decision across a codebase in an afternoon. Reach for it when a small feature keeps touching many files, when reviewing a burst of agent-written changes, or when the user says "why does this one-line change touch nine files", "are we accumulating change amplification", "run a tornado check", or "files per feature is creeping up". Differentiator - it raises one threshold alarm on one measured trend and hands anything actionable to the survey island; it never mines churn hot spots, ranks refactors, or judges whether an agent is stuck.
+description: Track rising files touched per change. Use when small features spread across many files, reviewing a burst of agent changes or checking for change amplification over time.
 ---
 
 # Tornado Detector: change amplification, caught in the act

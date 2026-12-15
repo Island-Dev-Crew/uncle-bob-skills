@@ -1,6 +1,6 @@
 ---
 name: gate-toolchain
-description: Per-language tool map for the pack's two flagship gates - which CRAP scorer and which mutation runner exist for Java, Go, Clojure, JS/TS, Python, PHP, Rust and .NET, what coverage artifact each one eats, and whether it has an incremental or diff mode. Reach for it when standing a CRAP or mutation gate up in a language the harness has not gated before, or when a gate run got too slow to sit inside the agent loop - "which mutation tool for Rust", "is there a CRAP scorer for PHP", "our mutation run takes an hour", "what does crap4go read". Differentiator - this island picks the tool and states its input and mode facts only; the CRAP formula and thresholds belong to crap-gate, the mutation gate contract and diff scoping to mutant-hunt.
+description: Choose a CRAP scorer or mutation runner by language, coverage input and incremental support. Use when adopting gates in a new stack or a slow run stalls the agent loop.
 ---
 
 # Gate Toolchain: the right instrument, in diff mode

@@ -1,6 +1,6 @@
 ---
 name: manageability-review
-description: The human-judgment acceptance criterion for agent-written code once generation is free - a reviewer who cannot restate the change's control flow in a fixed number of sentences, from a single reading, bounces it, and the failure is a finding about the code rather than about the reviewer. Reach for it when generated diffs land faster than anyone can follow them, when deciding what a human's read of code has to produce before it counts as a review, or when someone says "it passes every gate but nobody understands it", "restate the control flow", "is this even reviewable", "intellectual manageability". Differentiator - this island owns the restatement test and nothing else; complexity expressed as a number belongs to the CRAP gate, interface-first reading economics to the interface budget, and the verdict ceremony to the Forge.
+description: Judge reviewability by whether a human can restate control flow after one read. Use when agent diffs outpace review or nobody understands a change that passes every gate.
 ---
 
 # Manageability Review: if you cannot say what it does, it does not land

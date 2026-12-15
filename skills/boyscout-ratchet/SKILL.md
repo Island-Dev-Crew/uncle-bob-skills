@@ -1,6 +1,6 @@
 ---
 name: boyscout-ratchet
-description: Baseline-and-ratchet on touched files - every file an agent touches must leave measurably no worse than it arrived (CRAP score, cyclomatic complexity, coverage), with crap4j's project-allowance pattern so a legacy repo can adopt a gate it cannot pass today. Reach for it when an absolute quality gate would fail the whole repo on day one, when adding a no-regression check to a diff, or when the user says "boy scout rule", "ratchet the metrics", "no worse than baseline", or "we can't turn the gate on yet". Differentiator - this island owns the relative no-regression discipline and the legacy-adoption path; the CRAP formula, its threshold regimes, and the absolute per-function ceiling belong to the crap-gate island, whose numbers this one consumes.
+description: Apply the Boy Scout rule to touched files. Use when legacy code blocks an absolute gate or a diff must leave CRAP, complexity and coverage no worse than baseline.
 ---
 
 # Boy Scout Ratchet: nothing leaves worse than it arrived

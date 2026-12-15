@@ -14,6 +14,7 @@ The public front door stays task-oriented. This page routes readers who want the
 | Understand the complexity and mutation defaults | [Metric review](metric-review.md) |
 | Propose a change or report a concern | [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) |
 | Choose a skill | [The 50-skill catalog](catalog.md) |
+| Search offline and try a model with limited access | [Working with agents](working-with-agents.md) |
 | Understand how the skills compose | [Pack context and two laws](../CONTEXT.md) |
 | See what the pack deliberately does not own | [Companion boundaries](../COMPANION.md) |
 | Reproduce the repository's claims | [Verification commands](../README.md#verify-the-pack) |

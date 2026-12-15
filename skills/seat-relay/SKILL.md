@@ -1,6 +1,6 @@
 ---
 name: seat-relay
-description: Stage one story through the serial five-seat specialist relay - specifier, coder, cleaner, hardener, QA - one fresh-context agent per seat, each handing a typed artifact to the next. Use inside spec-pipeline's implement stage when a story warrants gated quality, or on "run the seat relay", "five-seat relay", "stage this story through the seats". Differentiator - serial role specialization with born-do-die contexts; gauntlet-loop fans out parallel builders against one falsifiable bar, this island hands one baton down five seats in order.
+description: Stage a single story through a serial five-seat relay with fresh contexts. Use for specialist handoffs across specification, coding, cleanup, hardening and QA.
 ---
 
 # Seat Relay: one baton, five specialist seats

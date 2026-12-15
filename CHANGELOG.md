@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## v2.3.0 — 2026-12-14
 
+- Shortened the discovery descriptions for all 50 skills while preserving the numbered roster and skill names. The catalog checker now reports the total character count and flags descriptions outside the pack’s 60–200 character range.
+- Added [offline search and planning prompts](docs/working-with-agents.md) for any skill. The finder only reads the local catalog. A prompt cannot enforce tool permissions.
+- Catalog regeneration now refuses a symlinked directory or destination and replaces the file atomically. Missing PyYAML and disconnected output return 2, keeping checker faults distinct from a stale catalog.
 - Made the documented proof suite runnable with `--strict`. Examples now use bundled inputs, distinguish transcript output from commands, and propagate child failures. The verifier itself is unchanged.
-
 - Added a starter prompt for every skill and a reproducible catalog with six outcome groups.
 - Added a first-use walkthrough, contribution guide and reporting guidance.
 - Known-Dirty Fixture now requires a violation on bad input (1) and a pass on good input (0). Missing inputs and checker errors return 2. Adapt checkers with different conventions before using this wrapper.

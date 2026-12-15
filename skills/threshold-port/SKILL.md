@@ -1,6 +1,6 @@
 ---
 name: threshold-port
-description: Port a human engineering practice into an agent lane and recalibrate its numeric gate parameters (complexity caps, coverage floors, CRAP cutoffs) by controlled experiment. Use when adopting a human discipline for agents or picking a gate level, e.g. "should agents do strict TDD", "what CRAP threshold for agent code", "is our coverage floor right for the agent lane", or when a threshold was set by vibe or by polling the agents. Differentiator - this island owns the value/ritual/threshold split for numbers; markdown files and the measure-edit-keep loop belong to skill-tune.
+description: Recalibrate human practices for agents by experiment. Use when adopting TDD or choosing complexity caps, coverage floors or CRAP thresholds from evidence.
 ---
 
 # Threshold Port: keep the value, drop the ritual, move the number

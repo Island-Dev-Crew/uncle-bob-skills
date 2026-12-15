@@ -1,6 +1,6 @@
 ---
 name: story-cadence
-description: The comparative planning doctrine for the agent era - heavy upfront specification is the 1970s waterfall temptation replayed, and it decays mid-run for the same reason it always did, so where change is near-free, small batches with feedback beat plan-perfection. Reach for it when sizing how much plan to write before agents run, when someone proposes a spec-first pipeline or 2025-26 spec-driven-development tooling, or says "write the full plan first", "spec everything before the agents start", "how much should we plan upfront". Differentiator - doctrine only, the argument and its economics; ticket machinery, decision maps, and mid-run divergence detection live on neighboring islands.
+description: Choose planning depth and batch size before agents start. Use when weighing upfront specs, spec-driven development or small feedback cycles against the cost of change.
 ---
 
 # Story Cadence: small batches beat gorgeous plans

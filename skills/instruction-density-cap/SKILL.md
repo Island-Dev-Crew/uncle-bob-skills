@@ -1,6 +1,6 @@
 ---
 name: instruction-density-cap
-description: A countable ceiling on how many directives one prompt may carry at once - instruction-following degrades with DENSITY as well as position, so this island defines what counts as a directive, caps the count per model class, and fails the prompt past it. Reach for it when a rules file has grown to dozens of simultaneous instructions, when an agent obeys some rules and silently skips others, or on "how many rules can I give it", "count the directives in my CLAUDE.md", "my agent ignores half its instructions". Differentiator - density only; the head-of-context position budget is priority-zone's seat and prompt-versus-gate sorting is steering-audit's.
+description: Count and cap simultaneous directives by model class. Use when a rules file grows dense, CLAUDE.md carries too many instructions or an agent skips some rules.
 ---
 
 # Instruction Density Cap: how many rules at once

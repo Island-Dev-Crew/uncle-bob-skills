@@ -1,6 +1,6 @@
 ---
 name: dependency-fence
-description: Declare which module may depend on which and how the flow runs - a tight machine-checkable fence spec of layered direction, a checker run at the end that goes red on any outward edge, and exactly three sanctioned repairs when it does (invert the dependency, insert an interface, split the module in half). Reach for it when locking a codebase's dependency direction before agents build, or on trigger phrases like 'enforce clean architecture layers', 'which module may depend on which', 'the imports flow the wrong way'. Differentiator - it owns layering DIRECTION only, as a named extension of deep-modules' dependency-cruiser lane, and ships the Clean Architecture inward-only Dependency Rule as its flagship preset.
+description: Check which modules may depend on which. Use to enforce Clean Architecture layers before agents build or to diagnose and repair imports flowing in the wrong direction.
 ---
 
 # Dependency Fence: direction declared, checked, repaired three ways

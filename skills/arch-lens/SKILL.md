@@ -1,6 +1,6 @@
 ---
 name: arch-lens
-description: Have the agents build the repo its own drill-down architecture viewer - a small repo-local static tool that shows the modular structure as a diagram with dependency arrows, drills from module into submodules on click, and lands on the code itself. Use when a codebase has outgrown what one head holds, when an architecture conversation needs a shared picture, or when the user says "show me the architecture", "build an architecture viewer", "I want to click into the modules", or "map the dependencies visually". Differentiator - viewing and navigating only, built by the agent for this repo; a look renders out-of-tree and only an authorized instrument build writes into the repo, never committed into a repo you were asked to visualise; ranking refactor candidates and the deletion test live in arch-survey, the module vocabulary in deep-modules.
+description: Show the architecture as a clickable map of modules, dependencies and source. Use for a visual tour outside the repo or an explicitly authorized in-repo viewer build.
 ---
 
 # Arch Lens: the repo builds its own viewer

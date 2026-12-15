@@ -1,6 +1,6 @@
 ---
 name: crap-gate
-description: Per-function CRAP ceiling as a fix-until-green gate on agent-written code — the Savoia & Evans 2007 coverage-weighted complexity score, with threshold regimes for humans vs agents. Reach for it when wiring a quality gate over freshly generated code, setting or tuning a CRAP threshold, or when the user says "crap gate", "CRAP score", "coverage-weighted complexity", or "run crap over what you just wrote". Differentiator - this island owns the metric content (formula, regimes, input contract, the coverage hole); hook plumbing, gate infrastructure, and evidence format live on neighboring islands.
+description: Check per-function CRAP scores on generated code. Use for coverage-weighted complexity, setting an absolute ceiling or bringing an authorized change under its threshold.
 ---
 
 # CRAP Gate: small and fully tested

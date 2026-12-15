@@ -1,6 +1,6 @@
 ---
 name: margin-ledger
-description: Continuous productivity accounting for a gate stack. Keeps a per-story ledger of agent-with-gates wall clock against an honest human baseline, defends Bob's observed 2-4x margin, and reports any gate that would push the margin below 1x for a human to cut. Reach for it when stacking or tuning quality gates over agent work, when a gated pipeline starts feeling slower than doing the work yourself, or on "margin ledger", "are the gates worth it", "productivity margin", "have we lost the game". Differentiator - it prices gates already in flight; whether to build at all is job-to-be-done's triage, and per-step model cost picks are model-routing's.
+description: Compare gated agent time per story to a human baseline. Use when adding quality checks, tuning a slow pipeline or asking whether the gates still earn a productivity margin.
 ---
 
 # Margin Ledger: the accounting unit is the margin

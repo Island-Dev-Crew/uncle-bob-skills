@@ -1,6 +1,6 @@
 ---
 name: measurement-humility
-description: Standing review obligation for every enforced metric - each one must name the behaviour it might corrupt and carry a date on which its threshold is re-examined, so a coverage number with no named way to game it, and a threshold nobody has revisited in years, both surface as breaches instead of as a green build. Reach for it when adding or inheriting a metric gate, when auditing the gates a repo already runs, or when someone says "is this threshold still right", "what could this gate corrupt", "nobody has looked at that number in years", "metric review date", "our coverage gate is theatre". Differentiator - this island owns a metric's own review obligation and nothing else; the CRAP formula belongs to crap-gate, retuning a number by experiment to threshold-port, and catching gamed coverage to coverage-gaming-audit.
+description: Audit metric gates for gaming risks and threshold review dates. Use when adopting an inherited measure, adding a gate or questioning whether its target still makes sense.
 ---
 
 # Measurement Humility: the metric that reviews itself

@@ -1,6 +1,6 @@
 ---
 name: abstraction-ladder
-description: The closing doctrine of the conversation - binary, then assembly, then the compiler, then the models, and at each rung the people below predicted ruin for the same reason and were wrong the same way, because a rung removes labor and never removes the job of organizing complexity. Reach for it when a new rung tempts you to drop a practice, when deciding whether a discipline is genuinely obsolete or merely inconvenient at this altitude, or when someone says "we do not need that now that agents write the code", "why would anyone learn the layer below", "that rule is legacy, cut it". Differentiator - this island owns the ladder argument, the rung-below weekend, and the discipline test a practice must survive before it is cut; which practices survive the port to agents and what number their gate gets belongs to threshold-port.
+description: Decide whether a new abstraction makes an engineering practice obsolete. Use when “agents write the code now” calls a discipline or learning the layer below into question.
 ---
 
 # Abstraction Ladder: the panic is old, and it was wrong the same way each time

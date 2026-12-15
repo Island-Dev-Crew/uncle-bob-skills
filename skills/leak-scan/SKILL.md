@@ -1,6 +1,6 @@
 ---
 name: leak-scan
-description: Detect information leakage - one design decision expressed in two or more modules - and report it as a duplicate-knowledge finding rather than a style complaint. Reach for it when a diff touches a client and a server together, when a magic constant or wire format turns up in a second file, or when the user says "leak scan", "duplicate knowledge", "this fact lives in two places", or "why did that one change need edits in two files". Differentiator - this island detects and reports leakage sites and adjudicates each one; the depth vocabulary and the churn-mined ranking of a refactor programme belong to neighbouring islands.
+description: Detect duplicate knowledge across modules. Use when client and server change together, a constant or wire format repeats, or one design decision forces edits in two files.
 ---
 
 # Leak Scan: one fact, one owner

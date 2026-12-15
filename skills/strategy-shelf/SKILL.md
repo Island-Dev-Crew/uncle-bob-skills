@@ -1,6 +1,6 @@
 ---
 name: strategy-shelf
-description: The old-books curriculum for engineers who direct agents - the eight-entry 1968-1999 shelf behind Bob Martin's old-books prescription - the three he names, plus the five the research brief sources around them, each entry cut down to the handful of ideas that still carry weight when a model writes the code, plus what to leave on the page in a book written in 1979. Reach for it when someone asks where strategic judgment comes from now that agents hold the tactical seat, when assembling a reading path behind the general's job, or when someone says "what should I read to get better at architecture", "are the old software books still worth it", "how do I learn design if I never write the code myself". Differentiator - curriculum content only, every entry traceable to one research brief; the teaching engine, the drills, and the argument for why fundamentals persist all live elsewhere.
+description: Choose classic software books for architecture and design judgment. Use for a reading path when agents write the code or to decide which older ideas still apply.
 ---
 
 # Strategy Shelf: the old books, filtered

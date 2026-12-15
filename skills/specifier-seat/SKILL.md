@@ -1,6 +1,6 @@
 ---
 name: specifier-seat
-description: The relay's intake seat - transform ONE settled human intent doc into EXACTLY TWO artifacts, a Gherkin acceptance spec and a human-viewpoint QA procedure, each with a defined contract that the coder seat and qa-script-seat consume. Use at the start of a relay pass, when a story is settled and ready for the gauntlet, or when the user says "specify this story", "write the Gherkin and the QA doc", or "run the specifier". Differentiator - this seat transforms, it never elicits; interviewing the human is grill's seat, and the specifier starts only after understanding is settled.
+description: Specify one settled story as Gherkin scenarios and a human QA walkthrough. Use at relay intake when intent is clear and the coder and QA seats need acceptance criteria.
 ---
 
 # Specifier Seat: one doc in, two artifacts out

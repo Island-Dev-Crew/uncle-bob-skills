@@ -1,6 +1,6 @@
 ---
 name: priority-zone
-description: The head-of-context budget for the standing prompt - the primacy/recency U-curve (Liu et al., TACL 2024), instruction-density decay (IFScale), and Horthy's smart zone, encoded as a hard size gate plus a placement lint that keeps must-follow rules where attention actually lands. Reach for it when a CLAUDE.md or AGENTS.md keeps growing, when agents obey rules only sometimes, or on "trim my system prompt", "why does my agent ignore its rules", "context budget for CLAUDE.md". Differentiator - this island owns the position and budget evidence and its enforcement; how many directives at once is instruction-density-cap's seat, the wording levers live in writing-for-agents, and prompt-vs-gate rule sorting is steering-audit's seat.
+description: Check standing prompt size and rule placement. Use when trimming AGENTS.md, CLAUDE.md or a system prompt, or when agents miss important rules buried in context.
 ---
 
 # Priority Zone: the head-of-context budget

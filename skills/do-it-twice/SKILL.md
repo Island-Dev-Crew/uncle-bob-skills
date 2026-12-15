@@ -1,6 +1,6 @@
 ---
 name: do-it-twice
-description: Royce 1970 read forwards - the paper that drew the waterfall also called the single-pass model risky and prescribed building it twice, a pilot version first. Walk one thin end-to-end slice through the entire pipeline and capture the evidence before any parallel fan-out, because dispatching N agents down an unvalidated path multiplies one wrong assumption by N. Reach for it before spawning parallel agents or worktrees, when someone says 'let us parallelize this', 'spin up three coders', 'fan out the remaining stories', or 'the plan is ready, dispatch the fleet'. Differentiator - this island owns only the pre-dispatch evidence requirement and the record that carries it; ticket machinery, batch size, and fleet sizing belong to neighboring seats.
+description: Check evidence from one thin end-to-end pilot before dispatching parallel agents, coders or worktrees. Use when a plan looks ready to fan out across the remaining stories.
 ---
 
 # Do It Twice: the paper the industry read backwards

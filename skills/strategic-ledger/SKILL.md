@@ -1,6 +1,6 @@
 ---
 name: strategic-ledger
-description: A tactical/strategic effort ledger for a repo worked by agents. Every unit of work is tagged as shipping behaviour or improving shape, the evidenced strategic share is held inside a target band, and each strategic claim is backed by a captured before/after structural metric. Reach for it when a repo gets harder to work in cycle after cycle, when deciding how much of the next cycle to book against design, or on "strategic ledger", "tactical debt", "how much refactoring should we book", "the 10-20% investment". Differentiator - it accounts for the SPLIT of effort between behaviour and shape, where margin-ledger accounts for agent-versus-human productivity on a story and job-to-be-done decides whether a thing is worth building at all.
+description: Track tactical delivery versus design work with before-and-after structural metrics. Use when refactoring gets deferred, debt grows or the next cycle needs an investment target.
 ---
 
 # Strategic Ledger: the shape is what the next agent reads

@@ -1,6 +1,6 @@
 ---
 name: no-silver-bullet-triage
-description: Routes each work item by Brooks's 1986 split - accidental complexity, the difficulty our tools impose, goes to agents at full speed, while essential complexity, the difficulty of the thing itself, gets a recorded human decision before any agent touches it. Reach for it when handing a backlog to agents, when an agent has just decided something nobody chose, or on "can the agent take this one", "essential vs accidental complexity", "what has to stay human", "no silver bullet". Differentiator - this island owns the classification and the routing only, so whether the thing should exist at all, who owns the design, and what a human reads afterwards are three neighbouring seats, each named below.
+description: Route backlog items by essential vs accidental complexity. Use to decide what agents can take, which choices stay human or whether an agent made an unapproved decision.
 ---
 
 # No Silver Bullet Triage: hand over the mechanism, keep the meaning

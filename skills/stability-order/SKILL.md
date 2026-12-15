@@ -1,6 +1,6 @@
 ---
 name: stability-order
-description: Component stability computed as a check instead of argued as an opinion - instability I = Ce/(Ca+Ce), abstractness A = abstract-types/total-types, distance from the main sequence D = |A+I-1|, with Stable Dependencies and Stable Abstractions violations failing loudly and naming the offending component. Reach for it when components are argued about rather than measured, when deciding which component owes you abstractions, or on trigger phrases like 'stable dependencies principle', 'instability metric', 'distance from the main sequence', 'which component should be abstract'. Differentiator - this island owns the computed NUMBERS only; the declared layering direction belongs to the sibling dependency-fence, and hook plumbing, gate infrastructure and evidence format live on neighbouring islands.
+description: Measure component instability, abstractness and distance from the main sequence. Use to check Stable Dependencies and Stable Abstractions or decide which component needs abstraction.
 ---
 
 # Stability Order: the numbers a component cannot argue with

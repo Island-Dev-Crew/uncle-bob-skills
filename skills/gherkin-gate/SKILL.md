@@ -1,6 +1,6 @@
 ---
 name: gherkin-gate
-description: The red-before-green gate on a story's Gherkin scenarios - the acceptance bar as an executable file bound to its story by content hash, proven failing before implementation and passing after, so it cannot decay the way a prompt rule decays. Reach for it when a story's .feature file exists and its acceptance evidence needs checking, when turning acceptance criteria into a gate instead of a steer, or when the user says "gate the Gherkin", "prove the scenarios red first", or "check the acceptance ledger". Differentiator - this island judges evidence only, and a check-shaped ask gets the verdict rather than an edit to the team's .feature file; authoring the scenarios belongs to the specifier seat and the UI-level QA procedure belongs to the qa-script seat.
+description: Verify a story’s Gherkin .feature file against red-before-green acceptance evidence. Use when gating scenarios or checking a ledger. A check leaves the spec intact.
 ---
 
 # Gherkin Gate: the bar you cannot talk out of
