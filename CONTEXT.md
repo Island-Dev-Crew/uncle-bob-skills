@@ -77,16 +77,17 @@ What this policy cannot cover, stated rather than implied: a signal the interpre
 
 ```bash
 python3 scripts/validate-island.py skills/*/     # 600 checks across 50 islands
-python3 scripts/verify-proofs.py                 # runs eligible, sequenced proofs and reports every other candidate
+python3 scripts/verify-proofs.py --strict        # runs eligible, sequenced proofs and reports every other candidate
 python3 scripts/lane-check.py                    # every shipped script stays in its lane
 python3 scripts/closed-stream-check.py           # documented verdicts survive disappearing output streams or fail closed
+python3 scripts/check-catalog.py                 # current roster, prompts and discovery budget
 python3 scripts/link-check.py                    # committed relative links resolve at the checked commit
 python3 scripts/verify-release.py                # committed bytes match the release digest
 ```
 
 Twelve mechanical checks per island. The validator itself is proven the pack's way: red on `scripts/fixtures/bad-island`, green on `good-island`. The second tool re-runs each island's proof block and compares exit codes, because a documented run that no longer reproduces is a claim again — and it names what it did not run rather than passing over it: `PENDING` for a runnable line with no code stated, `TEMPLATE` for a `<placeholder>` argument, `SKIPPED` for a leading token off its allowlist, and exit 3 when nothing ran at all. `--strict` turns any PENDING red. Its own grammar goes red on `scripts/fixtures/proof-grammar-island` and green there without `--strict`.
 
-These six run over the pack as a whole. The first five check content; the sixth checks the committed manifest and does not establish authorship or release authority. That is the supported topology: **every island links outside its own directory** — to the two laws above, to the ledger concept its quotes rest on, to a sibling, to the validator that proves its `enforced` line. Copy one island out alone and the prose survives while its evidence graph does not.
+These seven commands cover the pack. The first six check content. The seventh checks the committed manifest. Authorship and release authority require separate evidence. That is the supported topology: **every island links outside its own directory** — to the two laws above, to the ledger concept its quotes rest on, to a sibling, to the validator that proves its `enforced` line. Copy one island out alone and the prose survives while its evidence graph does not.
 
 **Every exit code any island documents was measured on a UTF-8 stdout, and nothing preflights that.** Verdict lines here print em dashes and arrows, so a gate whose stdout cannot carry them raises `UnicodeEncodeError` while formatting the verdict and exits **2**, *no verdict*, instead of the `0` or `1` its island documents. That is a property of the stream rather than of the island, which is why the rule is stated once, here, instead of fifty times. Recount it rather than take it on trust:
 

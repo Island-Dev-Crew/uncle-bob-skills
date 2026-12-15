@@ -23,7 +23,7 @@
 
 These are editorial starting points based on the symptom you can observe. The pack collects no per-skill usage data.
 
-**[Browse the six outcomes](docs/catalog.md#choose-an-outcome)** · 36 tool-backed skills · 14 playbooks · [Combine skills](#power-user-loops)
+**[Browse the six outcomes](docs/catalog.md#choose-an-outcome)** · [Combine skills](#power-user-loops)
 
 ### Find one skill locally
 
@@ -37,7 +37,7 @@ python3 scripts/find-skill.py --brief 15
 The first command lists three ways to approach mutation testing. The second prints a prompt for **Known-Dirty Fixture**. [See how to keep the agent’s scope small](docs/working-with-agents.md) and move from planning to a check you can reproduce.
 
 > [!NOTE]
-> Check the [release page](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the commit and its review evidence. The [changelog](CHANGELOG.md) explains earlier corrections. Local checks cover the specific claims below.
+> Check the [release page](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the commit and its review evidence. Passing local checks cannot grant release acceptance. The [changelog](CHANGELOG.md) explains earlier corrections and the v2.3.0 compatibility change to Known-Dirty Fixture.
 
 ## Power-user loops
 
@@ -119,6 +119,7 @@ PYTHONIOENCODING=utf-8 python3 scripts/validate-island.py skills/*/
 PYTHONIOENCODING=utf-8 python3 scripts/lane-check.py
 PYTHONIOENCODING=utf-8 python3 scripts/verify-proofs.py --strict
 PYTHONIOENCODING=utf-8 python3 scripts/closed-stream-check.py
+PYTHONIOENCODING=utf-8 python3 scripts/check-catalog.py
 PYTHONIOENCODING=utf-8 python3 scripts/link-check.py
 PYTHONIOENCODING=utf-8 python3 scripts/verify-release.py
 ```
@@ -131,6 +132,7 @@ Each command answers a different question.
 | `lane-check.py` | Recognized static source forms in shipped scripts satisfy their declared lanes; the checker's documented literal-grammar and indirection limits still apply. |
 | `verify-proofs.py --strict` | Compare replayable commands with their documented exit codes. Strict mode also fails on a pending command. Check the separate totals for templates, skips, refusals and incomplete setup. |
 | `closed-stream-check.py` | Eligible proof commands retain their documented verdict, or fail closed with the pack-wide I/O seal, when output streams disappear; commands that close a stream themselves are counted but not re-probed. |
+| `check-catalog.py` | The generated catalog matches the roster and skill metadata. Published discovery descriptions fit the 60–200 character budget. |
 | `link-check.py` | Relative file and directory targets discovered in rendered Markdown and raw HTML resolve in the checked commit; URL fragments are not validated. |
 | `verify-release.py` | The committed file manifest matches `RELEASE-DIGEST.txt`; authorship and commit identity still require an external signed tag or release witness. |
 

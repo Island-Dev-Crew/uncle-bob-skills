@@ -26,6 +26,12 @@ The first run reports three problems. The second accepts three complete entries.
 
 Keep zero **unexplained** survivors on covered changed lines. Inspect the equivalence argument for each excusal. Flag any unfinished run as incomplete. No production defect rates or productivity measurements were available to justify changing these levels. Use [Threshold Port](../skills/threshold-port/SKILL.md) before retuning.
 
+## Discovery description budget
+
+The December 14, 2026 catalog review adds a sixth working metric. The general validator allows 60–1,024 characters. The published catalog uses 60–200 to reduce the text presented during discovery. The catalog self-test rejects an overlong description. A human still needs to check that a shortened description preserves the task and its limits. In particular, an earlier draft of Spec Mulch implied that an archive request would create an archive. The revised description promises advice on retention.
+
+By February 19, 2027, compare the [routing exercises](working-with-agents.md#check-a-model-before-giving-it-more-access) with prior descriptions on the same harness. Reconsider the ceiling if it hides an important trigger or changes a report into an unauthorized repair. No model speed or routing gain has been measured.
+
 ## Repeat the review
 
 ```bash

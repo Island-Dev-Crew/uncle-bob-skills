@@ -5,3 +5,4 @@ mutants surviving on the diff	zero unexplained survivors on covered changed line
 layer dependency direction	no dependency crossing the fence outward	moving a file into the tolerated layer instead of inverting the dependency	2027-02-19
 island body length	SKILL.md body 250 lines or fewer (validate-island.py F10)	splitting one concern across two islands to duck the line count	2027-02-19
 island description length	60 to 1024 characters (validate-island.py F6)	padding a thin description with trigger phrases nobody says, a façade of triggers that clears the 60-character floor	2027-02-19
+published discovery description length	60 to 200 printable characters (check-catalog.py)	cutting a trigger or a limit on authorized actions to fit the ceiling, so an agent chooses a neighboring skill or starts an unintended repair	2027-02-19

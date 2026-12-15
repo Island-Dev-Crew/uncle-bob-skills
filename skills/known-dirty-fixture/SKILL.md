@@ -51,6 +51,7 @@ The wrapper executes a trusted checker with each fixture path as its final argum
 | 0 | The checker returned 1 on bad input and 0 on good input. |
 | 1 | The checker passed the bad input or rejected the good input. |
 | 2 | No verdict. Check the command, fixtures, output stream and checker status. The wrapper stops on any checker exit outside 0 and 1, including 130 for interruption. |
+| SIGINT | Interrupting the wrapper itself can terminate it by signal (usually reported as 130 by the shell). Discard the incomplete run. |
 
 ## Enforced vs advisory
 
@@ -69,6 +70,11 @@ The [fixtures](scripts/fixtures/) include a rubber stamp, a working checker and 
 ./scripts/prove-gate.sh scripts/fixtures/sample-good.txt scripts/fixtures/sample-bad.txt -- bash scripts/fixtures/faulty-gate.sh   # exit 2
 ./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-bad.txt -- ./scripts/fixtures/clean-gate.sh   # exit 1
 ./scripts/prove-gate.sh scripts/fixtures/missing.txt scripts/fixtures/sample-good.txt -- ./scripts/fixtures/clean-gate.sh   # exit 2
+bash scripts/fixtures/faulty-gate.sh scripts/fixtures/missing.txt   # exit 2
+bash scripts/fixtures/faulty-gate.sh   # exit 2
+bash scripts/fixtures/faulty-gate.sh scripts/fixtures/   # exit 2
+bash scripts/fixtures/faulty-gate.sh scripts/fixtures/sample-bad.txt   # exit 2
+bash scripts/fixtures/faulty-gate.sh scripts/fixtures/sample-good.txt   # exit 0
 ```
 
 `dirty-gate.sh` always passes. `clean-gate.sh` rejects the TODO marker. `faulty-gate.sh` returns 2 on that marker. Only the working checker with the correct fixture pair earns acceptance.

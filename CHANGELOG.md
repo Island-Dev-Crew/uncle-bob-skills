@@ -2,13 +2,18 @@
 
 ## v2.3.0 — 2026-12-14
 
+**Breaking compatibility change for Known-Dirty Fixture.** The wrapper now accepts only 1 for a violation and 0 for a pass. Missing fixtures and checker exits outside that pair return 2 for no verdict. Previously, a missing fixture returned 1 and any nonzero checker status on bad input could count as a violation. Adapt other checker conventions before upgrading.
+
+Review evidence applies only to the commit it names. The earlier review of `bb30390` does not cover the follow-up changes. Check the [release record](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the final revision and its evidence.
+
+- Fixed the demonstration checker’s false pass on missing input. Added direct proof cases for input errors and both sample files.
+- Aligned the skills’ guidance for reporting embedded directives. Show the source and a redacted excerpt. Keep sensitive details out of the finding.
 - Shortened the discovery descriptions for all 50 skills while preserving the numbered roster and skill names. The catalog checker now reports the total character count and flags descriptions outside the pack’s 60–200 character range.
 - Added [offline search and planning prompts](docs/working-with-agents.md) for any skill. The finder only reads the local catalog. A prompt cannot enforce tool permissions.
 - Catalog regeneration now refuses a symlinked directory or destination and replaces the file atomically. Missing PyYAML and disconnected output return 2, keeping checker faults distinct from a stale catalog.
 - Made the documented proof suite runnable with `--strict`. Examples now use bundled inputs, distinguish transcript output from commands, and propagate child failures. The verifier itself is unchanged.
 - Added a starter prompt for every skill and a reproducible catalog with six outcome groups.
 - Added a first-use walkthrough, contribution guide and reporting guidance.
-- Known-Dirty Fixture now requires a violation on bad input (1) and a pass on good input (0). Missing inputs and checker errors return 2. Adapt checkers with different conventions before using this wrapper.
 - Reviewed the complexity and mutation defaults, separated the working register from historical cases, and corrected an example where a thrown exception had been called equivalent to a normal return.
 
 ## v2.2.0 — 2026-08-27
