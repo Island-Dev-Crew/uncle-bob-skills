@@ -26,6 +26,8 @@ git diff --check
 
 Review the rendered catalog and its links. The checker detects stale output, missing skills and misdirected prompts. The finder tests cover number and name lookups, ambiguous queries, malformed entries and broken output streams. A person still needs to judge the wording. [Try a routing exercise](docs/working-with-agents.md#check-a-model-before-giving-it-more-access) before claiming model compatibility.
 
+Use a POSIX environment for catalog regeneration. The writer sets file modes through `os.fchmod` before publishing the catalog.
+
 ## Changing a checker
 
 Show the original defect, the failing test, the corrected result and a nearby case that should stay unchanged. Keep usage and input errors separate from real verdicts. Test missing, malformed and unreadable inputs where they matter. Read the diagnostics as well as the exit codes.

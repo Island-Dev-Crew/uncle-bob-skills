@@ -78,7 +78,13 @@ python3 scripts/fence-check.py scripts/fixtures/fence.json scripts/fixtures/dirt
 python3 scripts/fence-check.py scripts/fixtures/fence.json scripts/fixtures/clean-edges.json  # exit 0
 ```
 
-The dirty run exits 1, printing all three violations the gate can raise: two `OUTWARD` edges (`entities -> use-cases`, `use-cases -> frameworks`) and one `UNMAPPED` endpoint (`src/lib/logger.ts`). The clean run exits 0 on four edges that point inward or stay in-layer. Because the fixture is the final argument, the pair also runs under [`known-dirty-fixture`](../known-dirty-fixture/SKILL.md)'s ritual: `prove-gate.sh scripts/fixtures/dirty-edges.json scripts/fixtures/clean-edges.json -- python3 scripts/fence-check.py scripts/fixtures/fence.json` exits 0, ACCEPTED. Re-run the pair on every change to the checker.
+The dirty run exits 1, printing all three violations the gate can raise: two `OUTWARD` edges (`entities -> use-cases`, `use-cases -> frameworks`) and one `UNMAPPED` endpoint (`src/lib/logger.ts`). The clean run exits 0 on four edges that point inward or stay in-layer. Because the fixture is the final argument, the pair also runs under [`known-dirty-fixture`](../known-dirty-fixture/SKILL.md)'s ritual from this skill’s directory.
+
+```bash
+bash ../known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/dirty-edges.json scripts/fixtures/clean-edges.json --strict -- python3 scripts/fence-check.py scripts/fixtures/fence.json   # exit 0, ACCEPTED
+```
+
+Re-run the pair on every change to the checker.
 
 - **Advisory**: everything feeding the checker. Edge extraction per language, wiring the run into CI or the agent harness (this island installs no hook), the spec's fidelity to the architecture you actually want, and the choice among the three repairs. Until a hook or CI job runs the checker on every change, the end-of-loop run is a practice you keep, not a gate the machine keeps for you. Say which one your repo has.
 

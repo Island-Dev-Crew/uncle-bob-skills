@@ -44,7 +44,7 @@ Each hole you close this way earns a fixture of its own, so the next reader inhe
 ./scripts/prove-gate.sh ../../scripts/fixtures/bad-island ../../scripts/fixtures/good-island --strict -- python3 ../../scripts/validate-island.py   # exit 0
 ```
 
-**Compatibility with 2.2.** Omitting both options keeps the old exit codes. Missing fixtures return 1. Any nonzero status on the bad input followed by zero on the good input still returns 0, even when the first check crashed. The compatibility warning goes to stderr. The success message now says “Unverified” instead of “ACCEPTED”. Never use this result as release evidence. Upgrade existing invocations to an explicit mode after checking the checker’s documented statuses.
+**Compatibility with 2.2.** Omitting both options keeps the old exit codes. Missing fixtures return 1. Any nonzero status on the bad input followed by zero on the good input still returns 0, even when the first check crashed. The compatibility warning goes to stderr. The historical “ACCEPTED” text on stdout is retained for legacy parsers and cannot distinguish errors from true violations. Never use this result as release evidence. Upgrade existing invocations to an explicit mode after checking the checker’s documented statuses.
 
 The wrapper executes a trusted checker with each fixture path as its final argument. Run the checker directly first to see the diagnostics. The wrapper suppresses them and compares statuses only.
 

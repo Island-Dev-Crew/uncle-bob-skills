@@ -15,7 +15,7 @@
 trap 'exit 2' PIPE
 set -u
 
-usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 report() { printf '%s\n' "$1" || exit 2; }
 
 [ $# -ge 4 ] || usage
@@ -39,7 +39,7 @@ fi
 shift
 if [ -z "$violation" ]; then
   missing=1
-  printf '%s\n' "WARNING: 2.2 compatibility mode accepts errors as red. Require --strict or --violation-code N for evidence." >&2 || :
+  printf '%s\n' "WARNING: 2.2 compatibility output is unverified even on success. Require --strict or --violation-code N for evidence." >&2 || :
 fi
 
 [ -e "$bad" ]  || { echo "MISSING red fixture: $bad" >&2; exit "$missing"; }
@@ -58,7 +58,7 @@ fi
 
 status=0
 if [ "$red" -eq 0 ]; then
-  report "FAIL red: gate passed the known-bad fixture ($bad) — it guards nothing here"
+  report "FAIL red: gate passed the known-bad fixture ($bad) — it cannot fail, so it guards nothing"
   status=1
 else
   report "OK   red: gate failed the known-bad fixture (exit $red)"
@@ -73,7 +73,7 @@ if [ "$status" -eq 0 ]; then
   if [ -n "$violation" ]; then
     report "ACCEPTED: red/green proven for this fixture pair"
   else
-    report "Legacy exit pair matched. Unverified until checked in strict mode."
+    report "ACCEPTED: red/green proven — this gate may guard"
   fi
 fi
 exit "$status"

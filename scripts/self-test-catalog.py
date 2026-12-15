@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the catalog CLI in a disposable copy. Exit 0 on success, 1 on test failure."""
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CatalogTest(unittest.TestCase):
+    def test_pack_examples_require_explicit_checker_evidence(self):
+        # Inline prose and line continuations must obey the same rule as proof blocks.
+        examples = [ROOT / "docs/getting-started.md", *ROOT.glob("skills/*/SKILL.md")]
+        legacy = []
+        for path in examples:
+            text = path.read_text(encoding="utf-8").replace("\\\n", " ")
+            for line in text.splitlines():
+                for args in re.findall(r"prove-gate\.sh\s+([^\x60]*?)\s+--\s", line):
+                    if not re.search(r" --(?:strict|violation-code [0-9]+)$", " " + args):
+                        legacy.append((path.parent.name, args))
+        self.assertCountEqual(legacy, [
+            ("known-dirty-fixture", "scripts/fixtures/sample-bad.txt scripts/fixtures/sample-good.txt"),
+            ("known-dirty-fixture", "scripts/fixtures/missing.txt scripts/fixtures/sample-good.txt"),
+        ])
+
     def test_checker_failures_are_not_staleness(self):
         script = ROOT / "scripts/check-catalog.py"
         reader, writer = os.pipe()

@@ -2,9 +2,9 @@
 
 ## v2.3.0 — 2026-12-14
 
-**Known-Dirty Fixture keeps the 2.2 exit codes for existing commands.** Unqualified calls warn on stderr and label a matched pair unverified on stdout because any nonzero checker exit can mask a crash. All current pack checks use `--strict` or `--violation-code N` before `--` for evidence. Only the two compatibility examples deliberately exercise the legacy interface. [Upgrade a checker](docs/getting-started.md#keep-an-existing-checker).
+**Known-Dirty Fixture keeps the 2.2 exit codes for existing commands.** Unqualified calls preserve the historical success text, including `ACCEPTED`, but now warn on stderr because any nonzero checker exit can mask a crash. Read `ACCEPTED` as evidence only in an explicit mode. Usage text on stdout includes the new options. All current pack checks use `--strict` or `--violation-code N` before `--` for evidence. Only the two compatibility examples deliberately exercise the legacy interface. [Upgrade a checker](docs/getting-started.md#keep-an-existing-checker).
 
-Review evidence applies only to the commit it names. Earlier reviews of `bb30390`, `6eb2a40` and `ade1ff5` do not cover the follow-up changes. Check the [release record](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the final revision and its evidence.
+Review evidence applies only to the commit it names. Earlier reviews of `bb30390`, `6eb2a40`, `ade1ff5` and `67c2a1c` do not cover the follow-up changes. Check the [release record](https://github.com/Island-Dev-Crew/uncle-bob-skills/releases) for the final revision and its evidence.
 
 - Fixed the demonstration checker’s false pass on missing input. Added direct proof cases for input errors and both sample files.
 - Aligned the skills’ guidance for reporting embedded directives. Show the source and a redacted excerpt. Keep sensitive details out of the finding.

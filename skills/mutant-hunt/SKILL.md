@@ -95,8 +95,8 @@ python3 scripts/fixtures/check-readonly.py                                # exit
 The assignment before each gate is load-bearing: if fixture construction fails, `|| exit 2`
 returns a non-verdict instead of letting an empty argument fall through to the current repository.
 `check-readonly.py` freezes a copied fixture source before building both histories, capturing the
-same mode boundary as an exact-head review clone. The pair also runs through
-[`known-dirty-fixture`](../known-dirty-fixture/SKILL.md)'s `prove-gate.sh` at `ACCEPTED`, exit 0.
+same mode boundary as an exact-head review clone. For a separate acceptance run use
+[`known-dirty-fixture`](../known-dirty-fixture/SKILL.md) with `--strict`, appending the two generated repository paths to the same checker command in turn.
 Bad-ref input exits 2. Re-run all three commands on every change to the script.
 
 - `enforced` for island structure: `scripts/validate-island.py` gates this file's frontmatter, sidecar, ledger citations, and line budget at exit 0.

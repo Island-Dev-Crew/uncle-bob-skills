@@ -79,7 +79,13 @@ python3 scripts/margin-ledger.py --floor 1e-308 scripts/fixtures/dirty-aggregate
 python3 scripts/margin-ledger.py --floor abc scripts/fixtures/clean-in-band.tsv  # → exit 3 (a bad invocation is not a fail-closed verdict)
 ```
 
-Every exit code above was observed on the shipped fixtures. The pair also passes the pack ritual ([`known-dirty-fixture`](../known-dirty-fixture/SKILL.md)) in one run: `skills/known-dirty-fixture/scripts/prove-gate.sh skills/margin-ledger/scripts/fixtures/dirty-lost-margin.tsv skills/margin-ledger/scripts/fixtures/clean-in-band.tsv -- python3 skills/margin-ledger/scripts/margin-ledger.py` → ACCEPTED, exit 0 (from the pack root). Deleting either fixture returns this gate to `unverified`.
+Every exit code above was observed on the shipped fixtures. The pair also passes the pack ritual ([`known-dirty-fixture`](../known-dirty-fixture/SKILL.md)) in one run from this skill’s directory.
+
+```bash
+bash ../known-dirty-fixture/scripts/prove-gate.sh scripts/fixtures/dirty-lost-margin.tsv scripts/fixtures/clean-in-band.tsv --strict -- python3 scripts/margin-ledger.py   # exit 0, ACCEPTED
+```
+
+Deleting either fixture returns this gate to `unverified`.
 
 - **Advisory at v0**: everything feeding the script. That means the honesty of the human baseline, the wall-clock capture method, the 2–4x band reading, the pre-add projection, and the choice of which gate to cut on a breach. Each is stated so a later wave can mechanize capture; claiming more would launder advisory into enforced.
 

@@ -59,7 +59,7 @@ And before it guards anything, every revived gate **must pass [`known-dirty-fixt
 
 ## Enforced vs advisory
 
-- `enforced` — the acceptance bar every revived gate must clear before guard duty. `known-dirty-fixture`'s `prove-gate.sh` exits non-zero unless red-on-bad AND green-on-good both hold ([`known-dirty-fixture`](../known-dirty-fixture/SKILL.md)).
+- `enforced` — the acceptance bar every revived gate must clear before guard duty. `known-dirty-fixture`'s `prove-gate.sh` in strict mode exits non-zero unless red-on-bad AND green-on-good both hold ([`known-dirty-fixture`](../known-dirty-fixture/SKILL.md)).
 - `enforced` — this island's own shape. The pack validator (`../../scripts/validate-island.py`) checks it mechanically, exit-code gated.
 - `advisory` — the mining itself. Inventory completeness, the wrong-vs-tedious binning, and the three feasibility letters are judgment calls, and no mechanical check covers them today. A later wave can script part of the pass, verifying that a candidate tool exists and exits non-zero on a seeded violation. v0 states these honestly as advisory rather than laundering them into enforced.
 
@@ -68,7 +68,7 @@ And before it guards anything, every revived gate **must pass [`known-dirty-fixt
 - [ ] Shelf inventory enumerated, every entry naming practice, era, and who shelved it
 - [ ] Every entry binned wrong / tedious / unverified, with the death-reason recorded
 - [ ] Every tedious candidate carries a written (a)(b)(c) feasibility verdict
-- [ ] Each revival shipped as gate content wired to the three named plumbing islands, and `prove-gate.sh` exited 0 on its fixture pair before it guards anything
+- [ ] Each revival shipped as gate content wired to the three named plumbing islands, and `prove-gate.sh` with `--strict` exited 0 on its fixture pair before it guards anything
 
 Verify-fix-reverify: a candidate failing a letter re-shelves with the letter recorded; a gate failing acceptance is fixed and re-proven; the whole mining pass re-runs whenever the shelf grows.
 
