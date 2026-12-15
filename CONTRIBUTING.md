@@ -32,6 +32,8 @@ Use a POSIX environment for catalog regeneration. The writer sets file modes thr
 
 Show the original defect, the failing test, the corrected result and a nearby case that should stay unchanged. Keep usage and input errors separate from real verdicts. Test missing, malformed and unreadable inputs where they matter. Read the diagnostics as well as the exit codes.
 
+The unqualified `prove-gate.sh` interface exists for 2.2 compatibility only. Its old statuses and stdout conflate failures and violations. It warns on stderr. Keep compatibility tests separate from proof of checker behavior. All new and existing pack acceptance examples must use `--strict` or an explicit `--violation-code N` with a checker whose violation status is unambiguous. The legacy interface grants no authority to ship.
+
 Run the [pack checks](README.md#verify-the-pack) in a trusted disposable clone. Inspect proof commands before running them. Never give an unreviewed contribution your credentials or production workspace. The link checker reads committed files. A content change will initially differ from the release digest. Keep the previous release intact and let the maintainer generate the next manifest after reviewing committed content.
 
 ## Checker regression suites

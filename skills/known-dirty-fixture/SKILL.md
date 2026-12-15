@@ -72,6 +72,16 @@ The [fixtures](scripts/fixtures/) include a rubber stamp, a working checker and 
 ./scripts/prove-gate.sh scripts/fixtures/sample-good.txt scripts/fixtures/sample-bad.txt --strict -- bash scripts/fixtures/faulty-gate.sh   # exit 2
 ./scripts/prove-gate.sh scripts/fixtures/sample-bad.txt scripts/fixtures/sample-bad.txt --strict -- ./scripts/fixtures/clean-gate.sh   # exit 1
 ./scripts/prove-gate.sh scripts/fixtures/missing.txt scripts/fixtures/sample-good.txt --strict -- ./scripts/fixtures/clean-gate.sh   # exit 2
+bash scripts/fixtures/clean-gate.sh scripts/fixtures/missing.txt   # exit 2
+bash scripts/fixtures/clean-gate.sh   # exit 2
+bash scripts/fixtures/clean-gate.sh scripts/fixtures/   # exit 2
+bash scripts/fixtures/clean-gate.sh scripts/fixtures/sample-bad.txt   # exit 1
+bash scripts/fixtures/clean-gate.sh scripts/fixtures/sample-good.txt   # exit 0
+bash scripts/fixtures/code-seven.sh scripts/fixtures/missing.txt   # exit 2
+bash scripts/fixtures/code-seven.sh   # exit 2
+bash scripts/fixtures/code-seven.sh scripts/fixtures/   # exit 2
+bash scripts/fixtures/code-seven.sh scripts/fixtures/sample-bad.txt   # exit 7
+bash scripts/fixtures/code-seven.sh scripts/fixtures/sample-good.txt   # exit 0
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/missing.txt   # exit 2
 bash scripts/fixtures/faulty-gate.sh   # exit 2
 bash scripts/fixtures/faulty-gate.sh scripts/fixtures/   # exit 2
